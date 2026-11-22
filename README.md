@@ -40,7 +40,14 @@ npm install
 composer create-project laravel/laravel:^13.0 CindyClaudyaAppApi
 cd CindyClaudyaAppApi
 composer require laravel/sanctum
+
+# IMPORTANT: Publish & Migrate Sanctum
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
 php artisan migrate
+
+# IMPORTANT: Enable API Routes di bootstrap/app.php
+# Tambahkan: api: __DIR__.'/../routes/api.php',
+# Dalam withRouting()
 ```
 
 #### B. Start Laravel Server
@@ -220,6 +227,20 @@ Authorization: Bearer [your-token]
 2. Pastikan HP & laptop dalam WiFi yang **sama**
 3. Update IP di `src/config/api.ts` sesuai IP laptop Anda
 4. Test API dengan browser: `http://[YOUR_IP]:8000/api/profile`
+
+### **Error 404: API Routes Not Found**
+**Solution:**
+1. Edit `CindyClaudyaAppApi/bootstrap/app.php`
+2. Tambahkan `api: __DIR__.'/../routes/api.php',` dalam `withRouting()`
+3. Restart Laravel server
+
+### **Error 500: No such table: personal_access_tokens**
+**Solution:**
+```bash
+cd CindyClaudyaAppApi
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+php artisan migrate
+```
 
 ### **Error: "Email sudah terdaftar"**
 **Solution:**
