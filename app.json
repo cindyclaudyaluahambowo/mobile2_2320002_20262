@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Mobile2_2320002",
-    "slug": "mobile2-2320002",
+    "name": "2320002-CindyClaudyaLuahambowo",
+    "slug": "2320002-cindyclaudyaluahambowo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -38,7 +38,16 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplikasi membutuhkan akses galeri untuk memilih foto profil Anda.",
+          "cameraPermission": "Aplikasi membutuhkan akses kamera untuk mengambil foto profil secara langsung.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true

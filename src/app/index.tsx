@@ -1,16 +1,12 @@
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { getAuthSession } from "@/src/services/authService";
 
 export default function IndexScreen() {
-  const [isChecking, setIsChecking] = useState(true);
+  const [, setIsChecking] = useState(true);
 
-  useEffect(() => {
-    checkAuthAndRedirect();
-  }, []);
-
-  const checkAuthAndRedirect = async () => {
+  const checkAuthAndRedirect = useCallback(async () => {
     try {
       const session = await getAuthSession();
       
@@ -24,13 +20,17 @@ export default function IndexScreen() {
         // User belum login, ke login screen
         router.replace("/login");
       }
-    } catch (error) {
+    } catch {
       // Jika error, tetap ke login
       router.replace("/login");
     } finally {
       setIsChecking(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    checkAuthAndRedirect();
+  }, [checkAuthAndRedirect]);
 
   return (
     <View style={styles.container}>
