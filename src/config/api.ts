@@ -1,5 +1,6 @@
-// Ganti alamat IP ini dengan IPv4 laptop Anda saat uji coba di HP fisik
-export const API_BASE_URL = "http://192.168.1.4:8000/api";
+// Production URL - Railway.app
+// GANTI dengan URL Railway Anda setelah deploy!
+export const API_BASE_URL = "https://mymart-api-production-xxxx.up.railway.app/api";
 export const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
 export const API_ENDPOINTS = {

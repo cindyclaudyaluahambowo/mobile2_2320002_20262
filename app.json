@@ -8,9 +8,13 @@
     "scheme": "mobile2",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.cindyclaudya.mymart",
+      "buildNumber": "1.0.0",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.cindyclaudya.mymart",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -51,6 +55,17 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "root": "./src/app",
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "fcaa6d88-705e-4631-9cda-6623dafe0173"
+      }
     }
   }
 }
