@@ -47,6 +47,16 @@ const DUMMY_TRANSAKSI = [
 ];
 
 export default function TransaksiScreen() {
+  const getTransactionGradient = (index: number): [string, string] => {
+    const gradients = [
+      [theme.colors.lavender, theme.colors.lavenderDark],
+      [theme.colors.sky, theme.colors.skyDark],
+      [theme.colors.cream, theme.colors.creamDark],
+      [theme.colors.peach, theme.colors.peachDark],
+    ];
+    return gradients[index % gradients.length];
+  };
+
   const formatRupiah = (amount: number) => {
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
@@ -87,23 +97,33 @@ export default function TransaksiScreen() {
         </View>
       </LinearGradient>
 
-      {/* Stats Cards */}
+      {/* Stats Cards with Gradients */}
       <View style={styles.statsRow}>
-        <View style={[styles.statCard, { backgroundColor: "#FFF5F7" }]}>
-          <View style={styles.statIconContainer}>
-            <Ionicons name="trending-up" size={20} color={theme.colors.primary} />
+        <LinearGradient
+          colors={[theme.colors.peach, theme.colors.peachDark]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.statCard}
+        >
+          <View style={[styles.statIconContainer, { backgroundColor: "#FFFFFF50" }]}>
+            <Ionicons name="trending-up" size={20} color="#FFFFFF" />
           </View>
-          <Text style={styles.statLabel}>Total Omset</Text>
-          <Text style={styles.statValue}>{formatRupiah(totalOmset)}</Text>
-        </View>
+          <Text style={[styles.statLabel, { color: "#FFFFFF" }]}>Total Omset</Text>
+          <Text style={[styles.statValue, { color: "#FFFFFF" }]}>{formatRupiah(totalOmset)}</Text>
+        </LinearGradient>
 
-        <View style={[styles.statCard, { backgroundColor: "#F0FDF4" }]}>
-          <View style={[styles.statIconContainer, { backgroundColor: theme.colors.accent + "20" }]}>
-            <Ionicons name="cart" size={20} color={theme.colors.accent} />
+        <LinearGradient
+          colors={[theme.colors.mint, theme.colors.mintDark]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.statCard}
+        >
+          <View style={[styles.statIconContainer, { backgroundColor: "#FFFFFF50" }]}>
+            <Ionicons name="cart" size={20} color="#FFFFFF" />
           </View>
-          <Text style={styles.statLabel}>Total Transaksi</Text>
-          <Text style={[styles.statValue, { color: theme.colors.accent }]}>{totalTransaksi} Nota</Text>
-        </View>
+          <Text style={[styles.statLabel, { color: "#FFFFFF" }]}>Total Transaksi</Text>
+          <Text style={[styles.statValue, { color: "#FFFFFF" }]}>{totalTransaksi} Nota</Text>
+        </LinearGradient>
       </View>
 
       {/* Section Title */}
@@ -115,57 +135,65 @@ export default function TransaksiScreen() {
         </Pressable>
       </View>
 
-      {/* Transaction List */}
-      {DUMMY_TRANSAKSI.map((trx, index) => (
-        <Pressable 
-          key={trx.id} 
-          style={styles.transactionCard}
-          android_ripple={{ color: theme.colors.primary + "10" }}
-        >
-          <View style={styles.transactionHeader}>
-            <View style={styles.transactionLeft}>
-              <View style={styles.transactionIconBox}>
-                <Ionicons name="receipt-outline" size={20} color={theme.colors.primary} />
-              </View>
-              <View>
-                <Text style={styles.transactionId}>{trx.id}</Text>
-                <Text style={styles.transactionTime}>{trx.waktu} • {trx.tanggal}</Text>
-              </View>
-            </View>
-            <View style={styles.statusBadge}>
-              <View style={styles.statusDot} />
-              <Text style={styles.statusText}>{trx.status}</Text>
-            </View>
-          </View>
-
-          <View style={styles.divider} />
-
-          <View style={styles.transactionBody}>
-            <View style={styles.itemsList}>
-              <Text style={styles.itemsTitle}>{trx.jumlahItem} Item:</Text>
-              {trx.items.slice(0, 2).map((item, i) => (
-                <View key={i} style={styles.itemRow}>
-                  <View style={styles.bulletDot} />
-                  <Text style={styles.itemText} numberOfLines={1}>{item}</Text>
+      {/* Transaction List with Colorful Accents */}
+      {DUMMY_TRANSAKSI.map((trx, index) => {
+        const [gradStart, gradEnd] = getTransactionGradient(index);
+        return (
+          <Pressable 
+            key={trx.id} 
+            style={styles.transactionCard}
+            android_ripple={{ color: theme.colors.primary + "10" }}
+          >
+            <View style={styles.transactionHeader}>
+              <View style={styles.transactionLeft}>
+                <LinearGradient
+                  colors={[gradStart, gradEnd]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.transactionIconBox}
+                >
+                  <Ionicons name="receipt-outline" size={20} color="#FFFFFF" />
+                </LinearGradient>
+                <View>
+                  <Text style={styles.transactionId}>{trx.id}</Text>
+                  <Text style={styles.transactionTime}>{trx.waktu} • {trx.tanggal}</Text>
                 </View>
-              ))}
-              {trx.items.length > 2 && (
-                <Text style={styles.moreItems}>+{trx.items.length - 2} item lainnya</Text>
-              )}
+              </View>
+              <View style={[styles.statusBadge, { backgroundColor: gradStart + "30" }]}>
+                <View style={[styles.statusDot, { backgroundColor: gradEnd }]} />
+                <Text style={[styles.statusText, { color: gradEnd }]}>{trx.status}</Text>
+              </View>
             </View>
-          </View>
 
-          <View style={styles.divider} />
+            <View style={styles.divider} />
 
-          <View style={styles.transactionFooter}>
-            <View style={styles.paymentMethod}>
-              <Ionicons name={getMetodeBayarIcon(trx.metodeBayar)} size={16} color="#6B7280" />
-              <Text style={styles.paymentText}>{trx.metodeBayar}</Text>
+            <View style={styles.transactionBody}>
+              <View style={styles.itemsList}>
+                <Text style={styles.itemsTitle}>{trx.jumlahItem} Item:</Text>
+                {trx.items.slice(0, 2).map((item, i) => (
+                  <View key={i} style={styles.itemRow}>
+                    <View style={[styles.bulletDot, { backgroundColor: gradEnd }]} />
+                    <Text style={styles.itemText} numberOfLines={1}>{item}</Text>
+                  </View>
+                ))}
+                {trx.items.length > 2 && (
+                  <Text style={[styles.moreItems, { color: gradEnd }]}>+{trx.items.length - 2} item lainnya</Text>
+                )}
+              </View>
             </View>
-            <Text style={styles.totalPrice}>{formatRupiah(trx.total)}</Text>
-          </View>
-        </Pressable>
-      ))}
+
+            <View style={styles.divider} />
+
+            <View style={styles.transactionFooter}>
+              <View style={[styles.paymentMethod, { backgroundColor: gradStart + "20" }]}>
+                <Ionicons name={getMetodeBayarIcon(trx.metodeBayar)} size={16} color={gradEnd} />
+                <Text style={[styles.paymentText, { color: gradEnd }]}>{trx.metodeBayar}</Text>
+              </View>
+              <Text style={[styles.totalPrice, { color: gradEnd }]}>{formatRupiah(trx.total)}</Text>
+            </View>
+          </Pressable>
+        );
+      })}
 
       {/* Bottom Spacing */}
       <View style={styles.bottomSpacer} />
@@ -226,33 +254,30 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     borderRadius: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
-    borderWidth: 2,
-    borderColor: theme.colors.primary + "30",
+    shadowColor: theme.colors.primary,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 6,
   },
   statIconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: theme.colors.primary + "20",
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 8,
   },
   statLabel: {
     fontSize: 11,
-    fontWeight: "600",
-    color: "#6B7280",
+    fontWeight: "700",
     marginBottom: 4,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
   },
   statValue: {
     fontSize: 16,
     fontWeight: "900",
-    color: theme.colors.primary,
   },
   sectionHeader: {
     flexDirection: "row",
@@ -284,13 +309,13 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 14,
     marginBottom: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
-    borderWidth: 1.5,
-    borderColor: theme.colors.primary + "15",
+    shadowColor: theme.colors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    elevation: 5,
+    borderWidth: 1,
+    borderColor: "#F3F4F6",
   },
   transactionHeader: {
     flexDirection: "row",
@@ -304,12 +329,16 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   transactionIconBox: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: "#FFF5F7",
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 3,
   },
   transactionId: {
     fontSize: 14,
@@ -327,20 +356,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 4,
     paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 8,
-    backgroundColor: theme.colors.accent + "15",
+    paddingVertical: 5,
+    borderRadius: 10,
   },
   statusDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: theme.colors.accent,
   },
   statusText: {
     fontSize: 10,
-    fontWeight: "700",
-    color: theme.colors.accent,
+    fontWeight: "900",
   },
   divider: {
     height: 1,
@@ -365,10 +391,9 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   bulletDot: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: theme.colors.primary,
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
   },
   itemText: {
     flex: 1,
@@ -378,8 +403,7 @@ const styles = StyleSheet.create({
   },
   moreItems: {
     fontSize: 11,
-    fontWeight: "700",
-    color: theme.colors.primary,
+    fontWeight: "900",
     fontStyle: "italic",
     marginTop: 2,
   },
@@ -393,19 +417,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 6,
     paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
-    backgroundColor: "#F3F4F6",
+    paddingVertical: 6,
+    borderRadius: 10,
   },
   paymentText: {
     fontSize: 11,
-    fontWeight: "700",
-    color: "#6B7280",
+    fontWeight: "900",
   },
   totalPrice: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "900",
-    color: theme.colors.primary,
   },
   bottomSpacer: {
     height: 10,

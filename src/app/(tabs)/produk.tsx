@@ -116,6 +116,17 @@ const DUMMY_PRODUK = [
 ];
 
 export default function ProdukScreen() {
+  const getCategoryGradient = (kategori: string): [string, string] => {
+    const kat = kategori.toLowerCase();
+    if (kat.includes('minyak') || kat.includes('sembako')) return [theme.colors.peach, theme.colors.peachDark];
+    if (kat.includes('gula')) return [theme.colors.cream, theme.colors.creamDark];
+    if (kat.includes('minuman')) return [theme.colors.sky, theme.colors.skyDark];
+    if (kat.includes('protein')) return [theme.colors.lavender, theme.colors.lavenderDark];
+    if (kat.includes('mi')) return [theme.colors.mint, theme.colors.mintDark];
+    if (kat.includes('kebersihan') || kat.includes('perawatan')) return [theme.colors.lavender, theme.colors.lavenderDark];
+    return [theme.colors.peach, theme.colors.peachDark];
+  };
+
   const getProductIcon = (nama: string): any => {
     const namaLower = nama.toLowerCase();
     if (namaLower.includes('minyak')) return 'water';
@@ -171,48 +182,54 @@ export default function ProdukScreen() {
 
       {/* Product Grid */}
       <View style={styles.productGrid}>
-        {DUMMY_PRODUK.map((item) => (
-          <Pressable 
-            key={item.id} 
-            style={styles.productCard}
-            android_ripple={{ color: theme.colors.primary + "20" }}
-          >
-            {/* Product Icon */}
-            <View style={styles.iconContainer}>
-              <Ionicons 
-                name={getProductIcon(item.nama)} 
-                size={48} 
-                color={theme.colors.primary} 
-              />
-              {/* Stok Badge */}
-              <View style={[styles.stokBadge, { backgroundColor: getStokColor(item.stok) }]}>
-                <Text style={styles.stokText}>{item.stok} {item.satuan}</Text>
-              </View>
-            </View>
+        {DUMMY_PRODUK.map((item) => {
+          const [gradStart, gradEnd] = getCategoryGradient(item.kategori);
+          return (
+            <Pressable 
+              key={item.id} 
+              style={styles.productCard}
+              android_ripple={{ color: theme.colors.primary + "20" }}
+            >
+              {/* Product Icon with Gradient Background */}
+              <LinearGradient
+                colors={[gradStart, gradEnd]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.iconContainer}
+              >
+                <View style={styles.iconCircle}>
+                  <Ionicons 
+                    name={getProductIcon(item.nama)} 
+                    size={40} 
+                    color={gradEnd}
+                  />
+                </View>
+                {/* Stok Badge */}
+                <View style={[styles.stokBadge, { backgroundColor: getStokColor(item.stok) }]}>
+                  <Text style={styles.stokText}>{item.stok} {item.satuan}</Text>
+                </View>
+              </LinearGradient>
 
-            {/* Product Info */}
-            <View style={styles.productInfo}>
-              <View style={styles.kategoriTag}>
-                <Text style={styles.kategoriText}>{item.kategori}</Text>
-              </View>
-              
-              <Text style={styles.productName} numberOfLines={2}>
-                {item.nama}
-              </Text>
+              {/* Product Info */}
+              <View style={styles.productInfo}>
+                <View style={[styles.kategoriTag, { backgroundColor: gradStart + "50" }]}>
+                  <Text style={[styles.kategoriText, { color: gradEnd }]}>{item.kategori}</Text>
+                </View>
+                
+                <Text style={styles.productName} numberOfLines={2}>
+                  {item.nama}
+                </Text>
 
-              <View style={styles.priceRow}>
-                <Text style={styles.productPrice}>{formatRupiah(item.harga)}</Text>
-                <View style={styles.cartButton}>
-                  <Ionicons name="cart-outline" size={14} color={theme.colors.primary} />
+                <View style={styles.priceRow}>
+                  <Text style={styles.productPrice}>{formatRupiah(item.harga)}</Text>
+                  <View style={[styles.cartButton, { backgroundColor: gradStart + "30" }]}>
+                    <Ionicons name="cart-outline" size={14} color={gradEnd} />
+                  </View>
                 </View>
               </View>
-            </View>
-
-            {/* Decoration Dots */}
-            <View style={[styles.decorDot, { backgroundColor: theme.colors.accent, top: 10, right: 10 }]} />
-            <View style={[styles.decorDot, { backgroundColor: theme.colors.primary, bottom: 10, left: 10 }]} />
-          </Pressable>
-        ))}
+            </Pressable>
+          );
+        })}
       </View>
 
       {/* Bottom Spacing for Floating Tab Bar */}
@@ -277,20 +294,32 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: "hidden",
     marginBottom: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 3,
+    shadowColor: theme.colors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    elevation: 5,
     position: "relative",
   },
   iconContainer: {
     width: "100%",
     height: 120,
-    backgroundColor: "#FFF5F7",
     position: "relative",
     alignItems: "center",
     justifyContent: "center",
+  },
+  iconCircle: {
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    elevation: 5,
   },
   stokBadge: {
     position: "absolute",
@@ -315,18 +344,16 @@ const styles = StyleSheet.create({
   },
   kategoriTag: {
     alignSelf: "flex-start",
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 5,
-    backgroundColor: theme.colors.accent + "20",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
     marginBottom: 6,
   },
   kategoriText: {
     fontSize: 8,
-    fontWeight: "700",
-    color: theme.colors.accent,
+    fontWeight: "900",
     textTransform: "uppercase",
-    letterSpacing: 0.3,
+    letterSpacing: 0.5,
   },
   productName: {
     fontSize: 12,
@@ -347,12 +374,16 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
   },
   cartButton: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
-    backgroundColor: theme.colors.primary + "15",
+    width: 32,
+    height: 32,
+    borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
   },
   decorDot: {
     position: "absolute",

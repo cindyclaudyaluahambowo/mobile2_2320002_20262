@@ -70,45 +70,65 @@ export default function ReportScreen() {
         </Pressable>
       </View>
 
-      {/* Summary Stats */}
+      {/* Summary Stats with Gradients */}
       <View style={styles.summaryRow}>
-        <View style={[styles.summaryCard, { backgroundColor: "#FFF5F7" }]}>
-          <View style={styles.summaryIcon}>
-            <Ionicons name="trending-up" size={20} color={theme.colors.primary} />
+        <LinearGradient
+          colors={[theme.colors.peach, theme.colors.peachDark]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.summaryCard}
+        >
+          <View style={[styles.summaryIcon, { backgroundColor: "#FFFFFF50" }]}>
+            <Ionicons name="trending-up" size={20} color="#FFFFFF" />
           </View>
-          <Text style={styles.summaryLabel}>Total Omset</Text>
-          <Text style={styles.summaryValue}>{formatRupiah(totalOmsetMinggu)}</Text>
-          <Text style={styles.summarySubtext}>7 hari terakhir</Text>
-        </View>
+          <Text style={[styles.summaryLabel, { color: "#FFFFFF" }]}>Total Omset</Text>
+          <Text style={[styles.summaryValue, { color: "#FFFFFF" }]}>{formatRupiah(totalOmsetMinggu)}</Text>
+          <Text style={[styles.summarySubtext, { color: "#FFFFFFCC" }]}>7 hari terakhir</Text>
+        </LinearGradient>
 
-        <View style={[styles.summaryCard, { backgroundColor: "#F0FDF4" }]}>
-          <View style={[styles.summaryIcon, { backgroundColor: theme.colors.accent + "20" }]}>
-            <Ionicons name="cart" size={20} color={theme.colors.accent} />
+        <LinearGradient
+          colors={[theme.colors.mint, theme.colors.mintDark]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.summaryCard}
+        >
+          <View style={[styles.summaryIcon, { backgroundColor: "#FFFFFF50" }]}>
+            <Ionicons name="cart" size={20} color="#FFFFFF" />
           </View>
-          <Text style={styles.summaryLabel}>Total Transaksi</Text>
-          <Text style={[styles.summaryValue, { color: theme.colors.accent }]}>{totalTransaksiMinggu}</Text>
-          <Text style={styles.summarySubtext}>Nota terjual</Text>
-        </View>
+          <Text style={[styles.summaryLabel, { color: "#FFFFFF" }]}>Total Transaksi</Text>
+          <Text style={[styles.summaryValue, { color: "#FFFFFF" }]}>{totalTransaksiMinggu}</Text>
+          <Text style={[styles.summarySubtext, { color: "#FFFFFFCC" }]}>Nota terjual</Text>
+        </LinearGradient>
       </View>
 
       <View style={styles.summaryRow}>
-        <View style={[styles.summaryCard, { backgroundColor: "#FEF3C7" }]}>
-          <View style={[styles.summaryIcon, { backgroundColor: "#FFA50030" }]}>
-            <Ionicons name="stats-chart" size={20} color="#FFA500" />
+        <LinearGradient
+          colors={[theme.colors.cream, theme.colors.creamDark]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.summaryCard}
+        >
+          <View style={[styles.summaryIcon, { backgroundColor: "#FFFFFF50" }]}>
+            <Ionicons name="stats-chart" size={20} color="#FFFFFF" />
           </View>
-          <Text style={styles.summaryLabel}>Rata-rata/Hari</Text>
-          <Text style={[styles.summaryValue, { color: "#FFA500" }]}>{formatRupiah(rataRataOmset)}</Text>
-          <Text style={styles.summarySubtext}>Per hari</Text>
-        </View>
+          <Text style={[styles.summaryLabel, { color: "#FFFFFF" }]}>Rata-rata/Hari</Text>
+          <Text style={[styles.summaryValue, { color: "#FFFFFF" }]}>{formatRupiah(rataRataOmset)}</Text>
+          <Text style={[styles.summarySubtext, { color: "#FFFFFFCC" }]}>Per hari</Text>
+        </LinearGradient>
 
-        <View style={[styles.summaryCard, { backgroundColor: "#EDE9FE" }]}>
-          <View style={[styles.summaryIcon, { backgroundColor: "#8B5CF630" }]}>
-            <Ionicons name="trophy" size={20} color="#8B5CF6" />
+        <LinearGradient
+          colors={[theme.colors.lavender, theme.colors.lavenderDark]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.summaryCard}
+        >
+          <View style={[styles.summaryIcon, { backgroundColor: "#FFFFFF50" }]}>
+            <Ionicons name="trophy" size={20} color="#FFFFFF" />
           </View>
-          <Text style={styles.summaryLabel}>Hari Terbaik</Text>
-          <Text style={[styles.summaryValue, { color: "#8B5CF6" }]}>Sabtu</Text>
-          <Text style={styles.summarySubtext}>{formatRupiah(maxOmset)}</Text>
-        </View>
+          <Text style={[styles.summaryLabel, { color: "#FFFFFF" }]}>Hari Terbaik</Text>
+          <Text style={[styles.summaryValue, { color: "#FFFFFF" }]}>Sabtu</Text>
+          <Text style={[styles.summarySubtext, { color: "#FFFFFFCC" }]}>{formatRupiah(maxOmset)}</Text>
+        </LinearGradient>
       </View>
 
       {/* Chart Section */}
@@ -266,39 +286,40 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 14,
     borderRadius: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
-    borderWidth: 2,
-    borderColor: theme.colors.primary + "20",
+    shadowColor: theme.colors.primary,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 6,
   },
   summaryIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: theme.colors.primary + "20",
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 3,
   },
   summaryLabel: {
     fontSize: 10,
-    fontWeight: "600",
-    color: "#6B7280",
+    fontWeight: "700",
     marginBottom: 4,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
   },
   summaryValue: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "900",
-    color: theme.colors.primary,
     marginBottom: 2,
   },
   summarySubtext: {
     fontSize: 9,
     fontWeight: "600",
-    color: "#9CA3AF",
   },
   chartCard: {
     backgroundColor: "#FFFFFF",
