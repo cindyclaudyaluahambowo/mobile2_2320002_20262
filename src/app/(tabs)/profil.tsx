@@ -28,6 +28,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -272,84 +273,187 @@ export default function ProfilScreen() {
   const photoUrl = getStorageImageUrl(user?.foto);
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#FFF8F9" }}>
+    <View style={{ flex: 1, backgroundColor: theme.colors.neutral }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <ScrollView
           style={{ flex: 1 }}
-          contentContainerStyle={tabStyles.scrollContent}
+          contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-        {/* Profile Header Card */}
-        <View style={tabStyles.profileHeaderCard}>
-          <View style={tabStyles.profileAvatar}>
+        {/* Header Gradient Card */}
+        <LinearGradient
+          colors={[theme.colors.primary, theme.colors.primary + "DD"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={{
+            borderRadius: 16,
+            padding: 20,
+            marginBottom: 16,
+            shadowColor: theme.colors.primary,
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 0.3,
+            shadowRadius: 12,
+            elevation: 8,
+            alignItems: "center",
+          }}
+        >
+          <View style={{
+            width: 100,
+            height: 100,
+            borderRadius: 50,
+            backgroundColor: "rgba(255, 255, 255, 0.2)",
+            alignItems: "center",
+            justifyContent: "center",
+            marginBottom: 12,
+            borderWidth: 3,
+            borderColor: "#FFFFFF",
+            overflow: "hidden",
+          }}>
+          >
             {photoUrl ? (
               <Image
                 source={{ uri: photoUrl }}
-                style={tabStyles.profileAvatarImage}
+                style={{ width: "100%", height: "100%", borderRadius: 50 }}
                 contentFit="cover"
                 transition={200}
               />
             ) : (
-              <Ionicons name="person" size={44} color={theme.colors.primary} />
+              <Ionicons name="person" size={50} color="#FFFFFF" />
             )}
             {uploadingPhoto && (
-              <View style={tabStyles.avatarOverlayLoading}>
+              <View style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                backgroundColor: "rgba(0,0,0,0.6)",
+                borderRadius: 50,
+                alignItems: "center",
+                justifyContent: "center",
+              }}>
                 <ActivityIndicator color="#FFFFFF" />
               </View>
             )}
           </View>
 
-          <Text style={tabStyles.profileName}>
+          <Text style={{
+            fontSize: 22,
+            fontWeight: "900",
+            color: "#FFFFFF",
+            marginBottom: 4,
+          }}>
             {user?.name || "Nama Pengguna"}
           </Text>
-          <Text style={tabStyles.profileEmail}>
+          <Text style={{
+            fontSize: 13,
+            fontWeight: "600",
+            color: "rgba(255, 255, 255, 0.9)",
+            marginBottom: 16,
+          }}>
             {user?.email || "-"}
           </Text>
 
-          <View style={tabStyles.photoActionRow}>
+          <View style={{
+            flexDirection: "row",
+            gap: 10,
+          }}>
             <TouchableOpacity
-              style={tabStyles.photoActionButton}
+              style={{
+                flex: 1,
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 6,
+                paddingVertical: 10,
+                paddingHorizontal: 16,
+                borderRadius: 12,
+                backgroundColor: "rgba(255, 255, 255, 0.95)",
+              }}
               activeOpacity={0.7}
               disabled={uploadingPhoto}
               onPress={() => handlePickPhoto("camera")}
             >
-              <Ionicons name="camera-outline" size={20} color="#2D2D2D" />
-              <Text style={tabStyles.photoActionButtonText}>Kamera</Text>
+              <Ionicons name="camera" size={18} color={theme.colors.primary} />
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: theme.colors.primary,
+              }}>Kamera</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={tabStyles.photoActionButton}
+              style={{
+                flex: 1,
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 6,
+                paddingVertical: 10,
+                paddingHorizontal: 16,
+                borderRadius: 12,
+                backgroundColor: "rgba(255, 255, 255, 0.95)",
+              }}
               activeOpacity={0.7}
               disabled={uploadingPhoto}
               onPress={() => handlePickPhoto("gallery")}
             >
-              <Ionicons name="images-outline" size={20} color="#2D2D2D" />
-              <Text style={tabStyles.photoActionButtonText}>Galeri</Text>
+              <Ionicons name="images" size={18} color={theme.colors.primary} />
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: theme.colors.primary,
+              }}>Galeri</Text>
             </TouchableOpacity>
           </View>
 
-          <Text style={tabStyles.photoHintText}>
+          <Text style={{
+            fontSize: 10,
+            fontWeight: "600",
+            color: "rgba(255, 255, 255, 0.8)",
+            marginTop: 10,
+          }}>
             JPG/PNG/WebP • Max 5 MB
           </Text>
-        </View>
+        </LinearGradient>
 
         {/* Segment Control: Data Profil & Ganti Sandi */}
-        <View style={tabStyles.segmentContainer}>
+        <View style={{
+          flexDirection: "row",
+          gap: 10,
+          marginBottom: 16,
+        }}>
           <TouchableOpacity
             style={[
-              tabStyles.segmentButton,
-              activeTab === "profil" && tabStyles.segmentButtonActive,
+              {
+                flex: 1,
+                paddingVertical: 12,
+                borderRadius: 12,
+                alignItems: "center",
+                borderWidth: 2,
+                borderColor: theme.colors.primary + "30",
+              },
+              activeTab === "profil" && {
+                backgroundColor: theme.colors.primary,
+                borderColor: theme.colors.primary,
+              }
             ]}
             onPress={() => setActiveTab("profil")}
           >
             <Text
               style={[
-                tabStyles.segmentText,
-                activeTab === "profil" && tabStyles.segmentTextActive,
+                {
+                  fontSize: 13,
+                  fontWeight: "700",
+                  color: "#6B7280",
+                },
+                activeTab === "profil" && {
+                  color: "#FFFFFF",
+                }
               ]}
             >
               Data Profil
@@ -358,15 +462,31 @@ export default function ProfilScreen() {
 
           <TouchableOpacity
             style={[
-              tabStyles.segmentButton,
-              activeTab === "password" && tabStyles.segmentButtonActive,
+              {
+                flex: 1,
+                paddingVertical: 12,
+                borderRadius: 12,
+                alignItems: "center",
+                borderWidth: 2,
+                borderColor: theme.colors.primary + "30",
+              },
+              activeTab === "password" && {
+                backgroundColor: theme.colors.primary,
+                borderColor: theme.colors.primary,
+              }
             ]}
             onPress={() => setActiveTab("password")}
           >
             <Text
               style={[
-                tabStyles.segmentText,
-                activeTab === "password" && tabStyles.segmentTextActive,
+                {
+                  fontSize: 13,
+                  fontWeight: "700",
+                  color: "#6B7280",
+                },
+                activeTab === "password" && {
+                  color: "#FFFFFF",
+                }
               ]}
             >
               Ganti Sandi
@@ -376,20 +496,51 @@ export default function ProfilScreen() {
 
         {/* Form Aktif Sesuai Tab */}
         {activeTab === "profil" ? (
-          <View style={tabStyles.card}>
-            <View style={tabStyles.formGroup}>
-              <Text style={tabStyles.formLabel}>Nama Lengkap</Text>
-              <View style={tabStyles.inputWrapper}>
+          <View style={{
+            backgroundColor: "#FFFFFF",
+            borderRadius: 16,
+            padding: 16,
+            marginBottom: 12,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.08,
+            shadowRadius: 8,
+            elevation: 3,
+            borderWidth: 2,
+            borderColor: theme.colors.primary + "15",
+          }}>
+            <View style={{ marginBottom: 16 }}>
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: "#374151",
+                marginBottom: 8,
+              }}>Nama Lengkap</Text>
+              <View style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderWidth: 1.5,
+                borderColor: "#E5E7EB",
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                backgroundColor: "#F9FAFB",
+              }}>
                 <Ionicons
                   name="person-outline"
                   size={18}
-                  color="#64748B"
-                  style={tabStyles.inputIcon}
+                  color="#6B7280"
+                  style={{ marginRight: 8 }}
                 />
                 <TextInput
-                  style={tabStyles.textInput}
+                  style={{
+                    flex: 1,
+                    paddingVertical: 12,
+                    fontSize: 14,
+                    fontWeight: "600",
+                    color: "#1F2937",
+                  }}
                   placeholder="Nama lengkap Anda"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#9CA3AF"
                   editable={!savingProfile}
                   value={name}
                   onChangeText={setName}
@@ -397,19 +548,38 @@ export default function ProfilScreen() {
               </View>
             </View>
 
-            <View style={tabStyles.formGroup}>
-              <Text style={tabStyles.formLabel}>Alamat Email</Text>
-              <View style={tabStyles.inputWrapper}>
+            <View style={{ marginBottom: 16 }}>
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: "#374151",
+                marginBottom: 8,
+              }}>Alamat Email</Text>
+              <View style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderWidth: 1.5,
+                borderColor: "#E5E7EB",
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                backgroundColor: "#F9FAFB",
+              }}>
                 <Ionicons
                   name="mail-outline"
                   size={18}
-                  color="#64748B"
-                  style={tabStyles.inputIcon}
+                  color="#6B7280"
+                  style={{ marginRight: 8 }}
                 />
                 <TextInput
-                  style={tabStyles.textInput}
+                  style={{
+                    flex: 1,
+                    paddingVertical: 12,
+                    fontSize: 14,
+                    fontWeight: "600",
+                    color: "#1F2937",
+                  }}
                   placeholder="nama@kampus.ac.id"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#9CA3AF"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   editable={!savingProfile}
@@ -419,19 +589,38 @@ export default function ProfilScreen() {
               </View>
             </View>
 
-            <View style={tabStyles.formGroup}>
-              <Text style={tabStyles.formLabel}>Nomor HP / WhatsApp</Text>
-              <View style={tabStyles.inputWrapper}>
+            <View style={{ marginBottom: 20 }}>
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: "#374151",
+                marginBottom: 8,
+              }}>Nomor HP / WhatsApp</Text>
+              <View style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderWidth: 1.5,
+                borderColor: "#E5E7EB",
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                backgroundColor: "#F9FAFB",
+              }}>
                 <Ionicons
                   name="call-outline"
                   size={18}
-                  color="#64748B"
-                  style={tabStyles.inputIcon}
+                  color="#6B7280"
+                  style={{ marginRight: 8 }}
                 />
                 <TextInput
-                  style={tabStyles.textInput}
+                  style={{
+                    flex: 1,
+                    paddingVertical: 12,
+                    fontSize: 14,
+                    fontWeight: "600",
+                    color: "#1F2937",
+                  }}
                   placeholder="081234567890"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#9CA3AF"
                   keyboardType="phone-pad"
                   editable={!savingProfile}
                   value={noHp}
@@ -441,10 +630,20 @@ export default function ProfilScreen() {
             </View>
 
             <TouchableOpacity
-              style={[
-                tabStyles.saveButton,
-                savingProfile && tabStyles.saveButtonDisabled,
-              ]}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                paddingVertical: 14,
+                borderRadius: 12,
+                backgroundColor: savingProfile ? "#9CA3AF" : theme.colors.primary,
+                shadowColor: theme.colors.primary,
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.3,
+                shadowRadius: 8,
+                elevation: 4,
+              }}
               activeOpacity={0.85}
               disabled={savingProfile}
               onPress={handleSaveProfile}
@@ -454,7 +653,11 @@ export default function ProfilScreen() {
               ) : (
                 <>
                   <Ionicons name="save-outline" size={18} color="#FFFFFF" />
-                  <Text style={tabStyles.saveButtonText}>
+                  <Text style={{
+                    fontSize: 14,
+                    fontWeight: "900",
+                    color: "#FFFFFF",
+                  }}>
                     Simpan Perubahan Profil
                   </Text>
                 </>
@@ -462,20 +665,51 @@ export default function ProfilScreen() {
             </TouchableOpacity>
           </View>
         ) : (
-          <View style={tabStyles.card}>
-            <View style={tabStyles.formGroup}>
-              <Text style={tabStyles.formLabel}>Kata Sandi Saat Ini</Text>
-              <View style={tabStyles.inputWrapper}>
+          <View style={{
+            backgroundColor: "#FFFFFF",
+            borderRadius: 16,
+            padding: 16,
+            marginBottom: 12,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.08,
+            shadowRadius: 8,
+            elevation: 3,
+            borderWidth: 2,
+            borderColor: theme.colors.primary + "15",
+          }}>
+            <View style={{ marginBottom: 16 }}>
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: "#374151",
+                marginBottom: 8,
+              }}>Kata Sandi Saat Ini</Text>
+              <View style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderWidth: 1.5,
+                borderColor: "#E5E7EB",
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                backgroundColor: "#F9FAFB",
+              }}>
                 <Ionicons
                   name="lock-closed-outline"
                   size={18}
-                  color="#64748B"
-                  style={tabStyles.inputIcon}
+                  color="#6B7280"
+                  style={{ marginRight: 8 }}
                 />
                 <TextInput
-                  style={tabStyles.textInput}
+                  style={{
+                    flex: 1,
+                    paddingVertical: 12,
+                    fontSize: 14,
+                    fontWeight: "600",
+                    color: "#1F2937",
+                  }}
                   placeholder="Masukkan kata sandi lama"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#9CA3AF"
                   secureTextEntry={!showCurrent}
                   autoCapitalize="none"
                   editable={!savingPassword}
@@ -483,31 +717,50 @@ export default function ProfilScreen() {
                   onChangeText={setCurrentPassword}
                 />
                 <TouchableOpacity
-                  style={tabStyles.eyeToggle}
+                  style={{ padding: 4 }}
                   onPress={() => setShowCurrent(!showCurrent)}
                 >
                   <Ionicons
                     name={showCurrent ? "eye-off-outline" : "eye-outline"}
                     size={18}
-                    color="#64748B"
+                    color="#6B7280"
                   />
                 </TouchableOpacity>
               </View>
             </View>
 
-            <View style={tabStyles.formGroup}>
-              <Text style={tabStyles.formLabel}>Kata Sandi Baru</Text>
-              <View style={tabStyles.inputWrapper}>
+            <View style={{ marginBottom: 16 }}>
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: "#374151",
+                marginBottom: 8,
+              }}>Kata Sandi Baru</Text>
+              <View style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderWidth: 1.5,
+                borderColor: "#E5E7EB",
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                backgroundColor: "#F9FAFB",
+              }}>
                 <Ionicons
                   name="key-outline"
                   size={18}
-                  color="#64748B"
-                  style={tabStyles.inputIcon}
+                  color="#6B7280"
+                  style={{ marginRight: 8 }}
                 />
                 <TextInput
-                  style={tabStyles.textInput}
+                  style={{
+                    flex: 1,
+                    paddingVertical: 12,
+                    fontSize: 14,
+                    fontWeight: "600",
+                    color: "#1F2937",
+                  }}
                   placeholder="Minimal 6 karakter"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#9CA3AF"
                   secureTextEntry={!showNew}
                   autoCapitalize="none"
                   editable={!savingPassword}
@@ -515,31 +768,50 @@ export default function ProfilScreen() {
                   onChangeText={setNewPassword}
                 />
                 <TouchableOpacity
-                  style={tabStyles.eyeToggle}
+                  style={{ padding: 4 }}
                   onPress={() => setShowNew(!showNew)}
                 >
                   <Ionicons
                     name={showNew ? "eye-off-outline" : "eye-outline"}
                     size={18}
-                    color="#64748B"
+                    color="#6B7280"
                   />
                 </TouchableOpacity>
               </View>
             </View>
 
-            <View style={tabStyles.formGroup}>
-              <Text style={tabStyles.formLabel}>Konfirmasi Kata Sandi Baru</Text>
-              <View style={tabStyles.inputWrapper}>
+            <View style={{ marginBottom: 20 }}>
+              <Text style={{
+                fontSize: 12,
+                fontWeight: "700",
+                color: "#374151",
+                marginBottom: 8,
+              }}>Konfirmasi Kata Sandi Baru</Text>
+              <View style={{
+                flexDirection: "row",
+                alignItems: "center",
+                borderWidth: 1.5,
+                borderColor: "#E5E7EB",
+                borderRadius: 12,
+                paddingHorizontal: 12,
+                backgroundColor: "#F9FAFB",
+              }}>
                 <Ionicons
                   name="checkmark-circle-outline"
                   size={18}
-                  color="#64748B"
-                  style={tabStyles.inputIcon}
+                  color="#6B7280"
+                  style={{ marginRight: 8 }}
                 />
                 <TextInput
-                  style={tabStyles.textInput}
+                  style={{
+                    flex: 1,
+                    paddingVertical: 12,
+                    fontSize: 14,
+                    fontWeight: "600",
+                    color: "#1F2937",
+                  }}
                   placeholder="Ulangi kata sandi baru"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#9CA3AF"
                   secureTextEntry={!showConfirm}
                   autoCapitalize="none"
                   editable={!savingPassword}
@@ -547,23 +819,33 @@ export default function ProfilScreen() {
                   onChangeText={setConfirmPassword}
                 />
                 <TouchableOpacity
-                  style={tabStyles.eyeToggle}
+                  style={{ padding: 4 }}
                   onPress={() => setShowConfirm(!showConfirm)}
                 >
                   <Ionicons
                     name={showConfirm ? "eye-off-outline" : "eye-outline"}
                     size={18}
-                    color="#64748B"
+                    color="#6B7280"
                   />
                 </TouchableOpacity>
               </View>
             </View>
 
             <TouchableOpacity
-              style={[
-                tabStyles.saveButton,
-                savingPassword && tabStyles.saveButtonDisabled,
-              ]}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                paddingVertical: 14,
+                borderRadius: 12,
+                backgroundColor: savingPassword ? "#9CA3AF" : theme.colors.primary,
+                shadowColor: theme.colors.primary,
+                shadowOffset: { width: 0, height: 4 },
+                shadowOpacity: 0.3,
+                shadowRadius: 8,
+                elevation: 4,
+              }}
               activeOpacity={0.85}
               disabled={savingPassword}
               onPress={handleSavePassword}
@@ -573,7 +855,11 @@ export default function ProfilScreen() {
               ) : (
                 <>
                   <Ionicons name="shield-checkmark-outline" size={18} color="#FFFFFF" />
-                  <Text style={tabStyles.saveButtonText}>
+                  <Text style={{
+                    fontSize: 14,
+                    fontWeight: "900",
+                    color: "#FFFFFF",
+                  }}>
                     Perbarui Kata Sandi
                   </Text>
                 </>
@@ -583,7 +869,18 @@ export default function ProfilScreen() {
         )}
 
         <TouchableOpacity
-          style={tabStyles.logoutButton}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 8,
+            paddingVertical: 14,
+            borderRadius: 12,
+            backgroundColor: "#FFFFFF",
+            borderWidth: 2,
+            borderColor: "#FEE2E2",
+            marginTop: 8,
+          }}
           activeOpacity={0.8}
           onPress={handleLogout}
           disabled={loadingLogout}
@@ -593,7 +890,11 @@ export default function ProfilScreen() {
           ) : (
             <>
               <Ionicons name="log-out-outline" size={20} color="#DC2626" />
-              <Text style={tabStyles.logoutButtonText}>Keluar dari Akun</Text>
+              <Text style={{
+                fontSize: 14,
+                fontWeight: "900",
+                color: "#DC2626",
+              }}>Keluar dari Akun</Text>
             </>
           )}
         </TouchableOpacity>
