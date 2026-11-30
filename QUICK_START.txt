@@ -1,0 +1,39 @@
+╔══════════════════════════════════════════════════════════════╗
+║                  🚀 EXPO SUDAH RUNNING!                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+✅ STATUS: READY
+✅ PORT: 8081
+✅ IP ADDRESS: 192.168.1.4
+
+═══════════════════════════════════════════════════════════════
+
+📱 CARA BUKA DI HP (PILIH SALAH SATU):
+
+1️⃣ SCAN QR CODE (TERCEPAT):
+   - Buka Expo Go di HP
+   - Tap "Scan QR Code"
+   - Scan QR code dari terminal/command prompt
+
+2️⃣ KETIK URL MANUAL:
+   - Buka Expo Go di HP
+   - Tap "Enter URL manually"
+   - Ketik: exp://192.168.1.4:8081
+   - Tap "Connect"
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ PENTING:
+- HP dan Laptop harus connect ke WiFi yang SAMA
+- Pastikan Expo Go sudah terinstall di HP
+- Jika error, baca file: START_HERE.txt
+
+═══════════════════════════════════════════════════════════════
+
+🧪 YANG HARUS DITEST:
+✓ Keyboard tidak menutupi input email/password
+✓ Login dengan: cindy@test.com / password
+✓ Navigate ke semua tab
+✓ Verifikasi pink premium theme
+
+═══════════════════════════════════════════════════════════════
