@@ -8,17 +8,16 @@ import theme from "@/src/constants/theme";
 export default function FloatingTabBar({ state, descriptors }: any) {
   const insets = useSafeAreaInsets();
   
-  // Animation values for each tab (scale effect on press)
   const scaleValues = useRef(
     state.routes.map(() => new Animated.Value(1))
   ).current;
 
   const handlePressIn = (index: number) => {
     Animated.spring(scaleValues[index], {
-      toValue: 0.85,
+      toValue: 0.88,
       useNativeDriver: true,
-      tension: 150,
-      friction: 7,
+      tension: 200,
+      friction: 8,
     }).start();
   };
 
@@ -26,16 +25,14 @@ export default function FloatingTabBar({ state, descriptors }: any) {
     Animated.spring(scaleValues[index], {
       toValue: 1,
       useNativeDriver: true,
-      tension: 150,
-      friction: 7,
+      tension: 200,
+      friction: 8,
     }).start();
   };
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
-      {/* Background Bar */}
       <View style={styles.barBackground}>
-        {/* Tabs */}
         <View style={styles.tabsContainer}>
           {state.routes.map((route: any, index: number) => {
             const { options } = descriptors[route.key];
@@ -47,7 +44,6 @@ export default function FloatingTabBar({ state, descriptors }: any) {
 
             const isFocused = state.index === index;
 
-            // Icon mapping
             const getIcon = () => {
               switch (route.name) {
                 case "home":
@@ -59,7 +55,7 @@ export default function FloatingTabBar({ state, descriptors }: any) {
                 case "report":
                   return isFocused ? "stats-chart" : "stats-chart-outline";
                 case "profil":
-                  return isFocused ? "people" : "people-outline";
+                  return isFocused ? "person" : "person-outline";
                 default:
                   return "ellipse-outline";
               }
@@ -84,16 +80,15 @@ export default function FloatingTabBar({ state, descriptors }: any) {
                   onPressIn={() => handlePressIn(index)}
                   onPressOut={() => handlePressOut(index)}
                   style={styles.tabButton}
-                  android_ripple={{ color: theme.colors.primary + "20", radius: 30 }}
                 >
-                  {/* Active State: Pink Circle with White Icon */}
                   {isFocused ? (
                     <View style={styles.activeTab}>
-                      <View style={styles.activeCircle}>
+                      <View style={styles.activeIndicator} />
+                      <View style={styles.activeIconContainer}>
                         <Ionicons
                           name={getIcon() as any}
                           size={24}
-                          color="#FFFFFF"
+                          color={theme.colors.burgundy}
                         />
                       </View>
                       <Text style={styles.labelActive}>
@@ -101,12 +96,11 @@ export default function FloatingTabBar({ state, descriptors }: any) {
                       </Text>
                     </View>
                   ) : (
-                    /* Inactive State: Gray Icon + Text */
                     <View style={styles.inactiveTab}>
                       <Ionicons
                         name={getIcon() as any}
                         size={24}
-                        color="#9CA3AF"
+                        color={theme.colors.textTertiary}
                       />
                       <Text style={styles.label}>
                         {typeof label === "string" ? label : "Tab"}
@@ -129,19 +123,16 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    paddingHorizontal: 16,
-    paddingTop: 10,
+    paddingHorizontal: theme.spacing.base,
+    paddingTop: theme.spacing.sm,
   },
   barBackground: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 24,
+    backgroundColor: theme.colors.cardBg,
+    borderRadius: theme.borderRadius.lg,
     height: 70,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: -4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 20,
-    elevation: 10,
-    overflow: "visible",
+    ...theme.shadows.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   tabsContainer: {
     flexDirection: "row",
@@ -157,46 +148,52 @@ const styles = StyleSheet.create({
   tabButton: {
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 8,
+    paddingVertical: theme.spacing.sm,
     width: "100%",
   },
   
-  // Active Tab Styles
+  // Active Tab - Burgundy
   activeTab: {
     alignItems: "center",
     justifyContent: "center",
-    gap: 4,
+    gap: theme.spacing.xs,
   },
-  activeCircle: {
+  activeIndicator: {
+    position: 'absolute',
+    top: -10,
+    width: 32,
+    height: 3,
+    borderRadius: theme.borderRadius.full,
+    backgroundColor: theme.colors.burgundy,
+  },
+  activeIconContainer: {
     width: 48,
     height: 48,
-    borderRadius: 24,
-    backgroundColor: theme.colors.primary,
+    borderRadius: theme.borderRadius.sm,
+    backgroundColor: theme.colors.burgundy + '10',
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 6,
+    borderWidth: 1,
+    borderColor: theme.colors.burgundy + '20',
   },
   labelActive: {
-    fontSize: 11,
-    fontWeight: "900",
-    color: theme.colors.primary,
+    fontSize: theme.fontSize.xs,
+    fontWeight: theme.fontWeight.bold,
+    color: theme.colors.burgundy,
     marginTop: 2,
   },
 
-  // Inactive Tab Styles
+  // Inactive Tab - Gray
   inactiveTab: {
     alignItems: "center",
     justifyContent: "center",
-    gap: 4,
+    gap: theme.spacing.xs,
   },
   label: {
-    fontSize: 10,
-    fontWeight: "600",
-    color: "#9CA3AF",
+    fontSize: theme.fontSize.xs,
+    fontWeight: theme.fontWeight.semibold,
+    color: theme.colors.textTertiary,
     marginTop: 2,
   },
 });
+
