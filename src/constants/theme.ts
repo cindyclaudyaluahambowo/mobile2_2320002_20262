@@ -21,6 +21,7 @@ export const colors = {
 
   // Neutral Colors
   white: '#FEFDFE',
+  neutral: '#F8F9FA',
   background: '#FFF8FA',
   backgroundDark: '#1A1A2E',
 

@@ -4,9 +4,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import theme from "@/src/constants/theme";
-import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 
-export default function FloatingTabBar({ state, descriptors }: BottomTabBarProps) {
+export default function FloatingTabBar({ state, descriptors }: any) {
   const insets = useSafeAreaInsets();
   
   // Animation values for each tab (scale effect on press)
@@ -38,7 +37,7 @@ export default function FloatingTabBar({ state, descriptors }: BottomTabBarProps
       <View style={styles.barBackground}>
         {/* Tabs */}
         <View style={styles.tabsContainer}>
-          {state.routes.map((route, index) => {
+          {state.routes.map((route: any, index: number) => {
             const { options } = descriptors[route.key];
             const label = options.tabBarLabel !== undefined
               ? options.tabBarLabel
