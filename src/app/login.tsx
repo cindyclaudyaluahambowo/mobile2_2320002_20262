@@ -65,15 +65,17 @@ export default function LoginScreen() {
         end={{ x: 0, y: 1 }}
         style={styles.gradientBackground}
       >
-        <SafeAreaView style={{ flex: 1 }} edges={["top"]}>
+        <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
           <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            behavior={Platform.OS === "ios" ? "padding" : undefined}
             style={{ flex: 1 }}
+            keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 0}
           >
             <ScrollView
               contentContainerStyle={styles.scrollContent}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
+              bounces={false}
             >
               <View style={styles.contentContainer}>
                 {/* BRANDING SECTION - Single, Clean, No Repetition */}
@@ -109,6 +111,7 @@ export default function LoginScreen() {
                         styles.inputContainer,
                         emailFocused && styles.inputContainerFocused,
                       ]}
+                      pointerEvents="box-none"
                     >
                       <Ionicons
                         name="mail-outline"
@@ -129,7 +132,9 @@ export default function LoginScreen() {
                         onBlur={() => setEmailFocused(false)}
                         keyboardType="email-address"
                         autoCapitalize="none"
+                        autoCorrect={false}
                         editable={!loading}
+                        returnKeyType="next"
                       />
                     </View>
                   </View>
@@ -142,6 +147,7 @@ export default function LoginScreen() {
                         styles.inputContainer,
                         passwordFocused && styles.inputContainerFocused,
                       ]}
+                      pointerEvents="box-none"
                     >
                       <Ionicons
                         name="lock-closed-outline"
@@ -161,7 +167,11 @@ export default function LoginScreen() {
                         onFocus={() => setPasswordFocused(true)}
                         onBlur={() => setPasswordFocused(false)}
                         secureTextEntry={!showPassword}
+                        autoCapitalize="none"
+                        autoCorrect={false}
                         editable={!loading}
+                        returnKeyType="done"
+                        onSubmitEditing={handleLogin}
                       />
                       <Pressable
                         onPress={() => setShowPassword(!showPassword)}
@@ -236,14 +246,16 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    justifyContent: 'center',
-    padding: 20,
-    paddingVertical: 40,
+    paddingHorizontal: 20,
+    paddingTop: 40,
+    paddingBottom: 40,
   },
   contentContainer: {
     maxWidth: 440,
     width: '100%',
     alignSelf: 'center',
+    minHeight: 600,
+    justifyContent: 'center',
   },
 
   // === BRANDING SECTION (Clean & Single - No Repetition) ===
