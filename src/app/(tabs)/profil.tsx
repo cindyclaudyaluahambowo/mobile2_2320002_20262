@@ -313,7 +313,6 @@ export default function ProfilScreen() {
             borderColor: "#FFFFFF",
             overflow: "hidden",
           }}>
-          >
             {photoUrl ? (
               <Image
                 source={{ uri: photoUrl }}
