@@ -3,10 +3,43 @@ import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Alert, Animated, Pressable, ScrollView, Text, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import theme from "@/src/constants/theme";
 import { getAuthSession, UserData } from "@/src/services/authService";
+
+// Menu data with modern icons
+const MENU_ITEMS = [
+  { 
+    id: 'produk', 
+    label: 'Produk', 
+    icon: 'cube-outline' as const,
+    route: '/produk' 
+  },
+  { 
+    id: 'pelanggan', 
+    label: 'Pelanggan', 
+    icon: 'people-outline' as const,
+    route: null 
+  },
+  { 
+    id: 'supplier', 
+    label: 'Supplier', 
+    icon: 'business-outline' as const,
+    route: null 
+  },
+  { 
+    id: 'barang-masuk', 
+    label: 'Barang Masuk', 
+    icon: 'arrow-down-circle-outline' as const,
+    route: null 
+  },
+  { 
+    id: 'barang-keluar', 
+    label: 'Barang Keluar', 
+    icon: 'arrow-up-circle-outline' as const,
+    route: null 
+  },
+];
 
 export default function HomeScreen() {
   const [user, setUser] = useState<UserData | null>(null);
@@ -33,13 +66,14 @@ export default function HomeScreen() {
     }, [loadUserData]),
   );
 
-  const handleMenuPress = (menuName: string, targetRoute?: string) => {
+  const handleMenuPress = (menuLabel: string, targetRoute: string | null) => {
     if (targetRoute) {
-      router.push(targetRoute as never);
+      router.push(targetRoute as any);
     } else {
       Alert.alert(
-        menuName,
-        `Fitur ${menuName} siap dikembangkan pada tahapan modul berikutnya.`
+        menuLabel,
+        `Fitur ${menuLabel} sedang dalam pengembangan dan akan segera tersedia.`,
+        [{ text: "OK", style: "default" }]
       );
     }
   };
@@ -47,140 +81,79 @@ export default function HomeScreen() {
   if (loading) {
     return (
       <View style={homeStyles.container}>
-        <LinearGradient
-          colors={["#FFF8F9", "#FFFEF5", "#F8FFF5"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
-        >
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-        </LinearGradient>
+        </View>
       </View>
     );
   }
 
   return (
-    <View style={homeStyles.container}>
-      <LinearGradient
-        colors={["#FFF8F9", "#FFFEF5", "#F8FFF5"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={homeStyles.gradientBackground}
+    <SafeAreaView style={homeStyles.container} edges={["top"]}>
+      <ScrollView
+        contentContainerStyle={homeStyles.scrollContent}
+        showsVerticalScrollIndicator={false}
       >
-        {/* Decorative Organic Blobs */}
-        <View style={homeStyles.decorativeBlob1} />
-        <View style={homeStyles.decorativeBlob2} />
-        <View style={homeStyles.decorativeBlob3} />
+        {/* Profile Welcome Card */}
+        <View style={homeStyles.profileCard}>
+          {/* Status Badge */}
+          <View style={homeStyles.statusBadge}>
+            <View style={homeStyles.statusDot} />
+            <Text style={homeStyles.statusText}>Online</Text>
+          </View>
 
-        <SafeAreaView style={{ flex: 1 }} edges={["top"]}>
-          <ScrollView
-            contentContainerStyle={homeStyles.scrollContent}
-            showsVerticalScrollIndicator={false}
-          >
-            <View style={homeStyles.headerSection}>
-              {/* Welcome Card */}
-              <View style={homeStyles.welcomeCard}>
-                <View style={homeStyles.statusBadge}>
-                  <Ionicons name="checkmark-circle" size={14} color="#2D2D2D" />
-                  <Text style={homeStyles.statusBadgeText}>Online</Text>
-                </View>
-                
-                <Text style={homeStyles.greetingTitle}>
-                  Halo, {user?.name || "Pengguna"}!{" "}
-                  <Text style={homeStyles.greetingEmoji}>👋</Text>
-                </Text>
-                
-                <Text style={homeStyles.greetingEmail}>
-                  {user?.email || "user@example.com"}
-                </Text>
+          {/* Greeting */}
+          <View style={homeStyles.greetingContainer}>
+            <Text style={homeStyles.greetingText}>Halo,</Text>
+            <Text style={homeStyles.userName} numberOfLines={2}>
+              {user?.name || "Pengguna"}
+            </Text>
+            <Text style={homeStyles.userEmail} numberOfLines={1}>
+              {user?.email || "user@example.com"}
+            </Text>
+            <Text style={homeStyles.descriptionText}>
+              Kelola minimarket dengan mudah
+            </Text>
+          </View>
+        </View>
 
-                <Text style={homeStyles.greetingSubtitle}>
-                  Kelola minimarket dengan mudah
-                </Text>
+        {/* Section Header */}
+        <View style={homeStyles.sectionHeader}>
+          <Text style={homeStyles.sectionTitle}>Menu Utama</Text>
+          <Text style={homeStyles.sectionSubtitle}>
+            Pilih menu untuk memulai
+          </Text>
+        </View>
+
+        {/* Menu Grid */}
+        <View style={homeStyles.menuGrid}>
+          {MENU_ITEMS.map((item) => (
+            <Pressable
+              key={item.id}
+              style={({ pressed }) => [
+                homeStyles.menuItem,
+                pressed && homeStyles.menuItemPressed,
+              ]}
+              onPress={() => handleMenuPress(item.label, item.route)}
+            >
+              {/* Icon Container */}
+              <View style={homeStyles.iconContainer}>
+                <Ionicons
+                  name={item.icon}
+                  size={28}
+                  color={theme.colors.primary}
+                />
               </View>
-            </View>
 
-            {/* Menu Card */}
-            <View style={homeStyles.menuCard}>
-              <View style={homeStyles.menuHeader}>
-                <Text style={homeStyles.menuSectionTitle}>Menu Utama</Text>
-              </View>
+              {/* Label */}
+              <Text style={homeStyles.menuLabel}>{item.label}</Text>
+            </Pressable>
+          ))}
+        </View>
 
-              <View style={homeStyles.menuGrid}>
-                {/* Produk - Pink */}
-                <View style={homeStyles.menuItem}>
-                  <Pressable
-                    style={({ pressed }) => [
-                      homeStyles.menuButton,
-                      pressed && homeStyles.menuButtonPressed,
-                    ]}
-                    onPress={() => handleMenuPress("Produk", "/produk")}
-                  >
-                    <Ionicons name="cube" size={28} color={theme.colors.primary} />
-                  </Pressable>
-                  <Text style={homeStyles.menuLabel}>Produk</Text>
-                </View>
-
-                {/* Pelanggan - Pink */}
-                <View style={homeStyles.menuItem}>
-                  <Pressable
-                    style={({ pressed }) => [
-                      homeStyles.menuButton,
-                      pressed && homeStyles.menuButtonPressed,
-                    ]}
-                    onPress={() => handleMenuPress("Pelanggan")}
-                  >
-                    <Ionicons name="people" size={28} color={theme.colors.primary} />
-                  </Pressable>
-                  <Text style={homeStyles.menuLabel}>Pelanggan</Text>
-                </View>
-
-                {/* Supplier - Pink */}
-                <View style={homeStyles.menuItem}>
-                  <Pressable
-                    style={({ pressed }) => [
-                      homeStyles.menuButton,
-                      pressed && homeStyles.menuButtonPressed,
-                    ]}
-                    onPress={() => handleMenuPress("Supplier")}
-                  >
-                    <Ionicons name="business" size={28} color={theme.colors.primary} />
-                  </Pressable>
-                  <Text style={homeStyles.menuLabel}>Supplier</Text>
-                </View>
-
-                {/* Barang Masuk - Pink */}
-                <View style={homeStyles.menuItem}>
-                  <Pressable
-                    style={({ pressed }) => [
-                      homeStyles.menuButton,
-                      pressed && homeStyles.menuButtonPressed,
-                    ]}
-                    onPress={() => handleMenuPress("Barang Masuk")}
-                  >
-                    <Ionicons name="download" size={28} color={theme.colors.primary} />
-                  </Pressable>
-                  <Text style={homeStyles.menuLabel}>Barang Masuk</Text>
-                </View>
-
-                {/* Barang Keluar - Pink */}
-                <View style={homeStyles.menuItem}>
-                  <Pressable
-                    style={({ pressed }) => [
-                      homeStyles.menuButton,
-                      pressed && homeStyles.menuButtonPressed,
-                    ]}
-                    onPress={() => handleMenuPress("Barang Keluar")}
-                  >
-                    <Ionicons name="share" size={28} color={theme.colors.primary} />
-                  </Pressable>
-                  <Text style={homeStyles.menuLabel}>Barang Keluar</Text>
-                </View>
-              </View>
-            </View>
-          </ScrollView>
-        </SafeAreaView>
-      </LinearGradient>
-    </View>
+        {/* Bottom Spacer */}
+        <View style={homeStyles.bottomSpacer} />
+      </ScrollView>
+    </SafeAreaView>
   );
 }

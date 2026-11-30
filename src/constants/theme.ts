@@ -5,48 +5,48 @@
  */
 
 export const colors = {
-  // Primary Colors - Rose Pink
-  primary: '#D56989',
-  primaryDark: '#B54567',
-  primaryLight: '#E58DA8',
-  primaryGradientStart: '#D56989',
-  primaryGradientEnd: '#B54567',
+  // Primary Colors - Dusty Pink / Soft Rose (More Elegant)
+  primary: '#D4A5A5',          // Dusty rose pink - elegant & modern
+  primaryDark: '#B88B8B',       // Darker dusty pink
+  primaryLight: '#E6C4C4',      // Lighter dusty pink
+  primaryGradientStart: '#D4A5A5',
+  primaryGradientEnd: '#E6C4C4',
 
-  // Accent Colors - Lime Green
-  accent: '#C2DC80',
-  accentDark: '#A8C260',
-  accentLight: '#D4E8A0',
-  accentGradientStart: '#C2DC80',
-  accentGradientEnd: '#A8C260',
+  // Accent Colors - Soft Mint Green (Complementary)
+  accent: '#A5C9A1',            // Soft mint green
+  accentDark: '#8DB189',        // Darker mint
+  accentLight: '#C4DEC1',       // Lighter mint
+  accentGradientStart: '#A5C9A1',
+  accentGradientEnd: '#C4DEC1',
 
-  // Neutral Colors
-  white: '#FEFDFE',
-  neutral: '#F8F9FA',
-  background: '#FFF8FA',
+  // Neutral Colors - Warm & Clean
+  white: '#FFFFFF',             // Pure white for cards
+  neutral: '#FAFAFA',           // Very light warm gray
+  background: '#FFF9F9',        // Very light warm pink background
   backgroundDark: '#1A1A2E',
 
-  // Text Colors
-  textPrimary: '#2D2D2D',
-  textSecondary: '#6B6B6B',
+  // Text Colors - High Contrast for Readability
+  textPrimary: '#2C2C2C',       // Dark charcoal
+  textSecondary: '#666666',     // Medium gray
   textLight: '#FFFFFF',
-  textMuted: '#A0A0A0',
+  textMuted: '#999999',         // Light gray
 
   // Glass Effect
-  glassWhite: 'rgba(254, 253, 254, 0.15)',
-  glassPink: 'rgba(213, 105, 137, 0.1)',
+  glassWhite: 'rgba(255, 255, 255, 0.95)',
+  glassPink: 'rgba(212, 165, 165, 0.1)',
   glassDark: 'rgba(0, 0, 0, 0.3)',
 
   // Semantic Colors
-  success: '#4CAF50',
-  error: '#FF5252',
-  warning: '#FFC107',
-  info: '#2196F3',
+  success: '#A5C9A1',           // Soft green
+  error: '#E5A5A5',             // Soft red
+  warning: '#E5C9A5',           // Soft orange
+  info: '#A5C4E5',              // Soft blue
 
-  // Border & Shadow
-  border: 'rgba(213, 105, 137, 0.2)',
-  borderLight: 'rgba(194, 220, 128, 0.3)',
-  shadow: 'rgba(213, 105, 137, 0.3)',
-  shadowLight: 'rgba(194, 220, 128, 0.2)',
+  // Border & Shadow - Subtle & Elegant
+  border: 'rgba(212, 165, 165, 0.15)',
+  borderLight: 'rgba(165, 201, 161, 0.15)',
+  shadow: 'rgba(44, 44, 44, 0.08)',
+  shadowLight: 'rgba(44, 44, 44, 0.04)',
 };
 
 export const gradients = {

@@ -1,202 +1,163 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Dimensions } from "react-native";
 import theme from "@/src/constants/theme";
+
+const { width } = Dimensions.get("window");
+const CARD_PADDING = 20;
 
 export const homeStyles = StyleSheet.create({
   // Container
   container: {
     flex: 1,
-    backgroundColor: "#FFF8F9",
-  },
-  gradientBackground: {
-    flex: 1,
-    width: "100%",
-    height: "100%",
+    backgroundColor: theme.colors.background,
   },
   scrollContent: {
-    padding: 16,
-    paddingTop: 4,
-    paddingBottom: 120, // Extra space for floating tab bar
+    padding: 20,
+    paddingTop: 12,
+    paddingBottom: 100, // Space for bottom navigation
   },
 
-  // Header Section
-  headerSection: {
-    marginBottom: 12,
-  },
-  
-  // Welcome Card - Solid with 3D Effect (BIGGER)
-  welcomeCard: {
+  // Profile Welcome Card - Modern & Elegant
+  profileCard: {
     backgroundColor: theme.colors.white,
-    borderRadius: 24,
-    padding: 20,
-    marginBottom: 12,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
+    borderRadius: 20,
+    padding: CARD_PADDING,
+    marginBottom: 24,
+    shadowColor: theme.colors.shadow,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
     shadowRadius: 12,
-    elevation: 6,
-    borderWidth: 2,
-    borderColor: "rgba(213, 105, 137, 0.1)",
+    elevation: 3,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.04)',
   },
   
-  // Status Badge - Vibrant Lime
+  // Status Badge - Clean & Minimal
   statusBadge: {
     alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
-    backgroundColor: theme.colors.accent,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    marginBottom: 10,
-    shadowColor: theme.colors.accent,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 3,
+    gap: 6,
+    backgroundColor: theme.colors.accent + "20",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    marginBottom: 16,
   },
-  statusBadgeText: {
-    fontSize: 9,
-    fontWeight: "900",
-    color: "#2D2D2D",
+  statusDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: theme.colors.accent,
+  },
+  statusText: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: theme.colors.accent,
     letterSpacing: 0.5,
     textTransform: "uppercase",
   },
   
-  // Greeting - Bold & Playful (BIGGER)
-  greetingTitle: {
-    fontSize: 24,
-    fontWeight: "900",
-    color: theme.colors.primary,
+  // Greeting - Clean Hierarchy
+  greetingContainer: {
     marginBottom: 4,
-    lineHeight: 30,
   },
-  greetingEmoji: {
-    fontSize: 24,
-  },
-  greetingEmail: {
+  greetingText: {
     fontSize: 14,
-    color: "#6B6B6B",
-    fontWeight: "600",
-    marginBottom: 8,
-  },
-  greetingSubtitle: {
-    fontSize: 13,
-    color: "#999",
+    color: theme.colors.textSecondary,
     fontWeight: "500",
-    fontStyle: "italic",
+    marginBottom: 4,
   },
-
-  // Menu Card - Clean White (SMALLER)
-  menuCard: {
-    backgroundColor: theme.colors.white,
-    borderRadius: 16,
-    padding: 10,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 4,
-    borderWidth: 1.5,
-    borderColor: "rgba(194, 220, 128, 0.15)",
-  },
-  
-  menuHeader: {
-    marginBottom: 10,
-  },
-  menuSectionTitle: {
-    fontSize: 22,
+  userName: {
+    fontSize: 24,
     fontWeight: "900",
-    color: "#2D2D2D",
+    color: theme.colors.textPrimary,
+    marginBottom: 8,
+    lineHeight: 32,
   },
-  menuSectionSubtitle: {
-    fontSize: 12,
-    color: "#6B6B6B",
-    fontWeight: "600",
+  userEmail: {
+    fontSize: 13,
+    color: theme.colors.textMuted,
+    fontWeight: "500",
+    marginBottom: 12,
+  },
+  descriptionText: {
+    fontSize: 14,
+    color: theme.colors.textSecondary,
+    fontWeight: "400",
+    lineHeight: 20,
   },
 
-  // Menu Grid - Responsive
+  // Section Header
+  sectionHeader: {
+    marginBottom: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "800",
+    color: theme.colors.textPrimary,
+    marginBottom: 4,
+  },
+  sectionSubtitle: {
+    fontSize: 13,
+    color: theme.colors.textSecondary,
+    fontWeight: "400",
+  },
+
+  // Menu Grid - 2 Columns Responsive
   menuGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 8,
-    justifyContent: "space-between",
+    gap: 16,
+    marginTop: 8,
   },
   
+  // Menu Item - Modern Card
   menuItem: {
-    width: "47%",
-    alignItems: "center",
-  },
-  
-  // 3D Button Effect (40% SMALLER)
-  menuButton: {
-    width: "100%",
-    aspectRatio: 1.2,
-    borderRadius: 14,
+    width: (width - 56) / 2, // Responsive 2 columns with gap
+    backgroundColor: theme.colors.white,
+    borderRadius: 16,
+    padding: 20,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 6,
+    aspectRatio: 1,
+    shadowColor: theme.colors.shadow,
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
     elevation: 2,
-    borderWidth: 2,
-    backgroundColor: "#FFF5F7",
-    borderColor: theme.colors.primary,
-    shadowColor: theme.colors.primary,
+    borderWidth: 1,
+    borderColor: 'rgba(0, 0, 0, 0.04)',
   },
   
-  menuButtonPressed: {
-    transform: [{ scale: 0.96 }, { translateY: 1 }],
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 2,
+  menuItemPressed: {
+    transform: [{ scale: 0.97 }],
+    shadowOpacity: 0.03,
+    shadowRadius: 4,
     elevation: 1,
   },
 
-  // Icon Backgrounds - All same style
-  iconBgPink: {},
-  iconBgLime: {},
-  iconBgWhite: {},
-  iconBgCream: {},
-  iconBgPeach: {},
+  // Icon Container - Clean Circle
+  iconContainer: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: theme.colors.primary + "15",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 12,
+  },
 
-  // Menu Label - Bold (BIGGER)
+  // Menu Label - Clear & Readable
   menuLabel: {
-    fontSize: 11,
-    fontWeight: "800",
-    color: "#2D2D2D",
+    fontSize: 13,
+    fontWeight: "700",
+    color: theme.colors.textPrimary,
     textAlign: "center",
+    lineHeight: 18,
   },
 
-  // Decorative Blobs - Organic Shapes
-  decorativeBlob1: {
-    position: "absolute",
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    backgroundColor: "rgba(194, 220, 128, 0.1)",
-    top: -50,
-    right: -40,
-    transform: [{ scaleX: 1.3 }],
-  },
-  decorativeBlob2: {
-    position: "absolute",
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    backgroundColor: "rgba(213, 105, 137, 0.08)",
-    bottom: 200,
-    left: -50,
-    transform: [{ scaleY: 1.4 }],
-  },
-  decorativeBlob3: {
-    position: "absolute",
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: "rgba(255, 253, 254, 0.25)",
-    top: 300,
-    right: -20,
+  // Bottom Spacer
+  bottomSpacer: {
+    height: 20,
   },
 });
