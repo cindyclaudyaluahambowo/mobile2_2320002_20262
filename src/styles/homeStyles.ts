@@ -46,13 +46,13 @@ export const homeStyles = StyleSheet.create({
     right: -20,
   },
   
-  // Status Badge - Mint
+  // Status Badge - Success Green
   statusBadge: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.xs,
-    backgroundColor: theme.colors.mint,
+    backgroundColor: theme.colors.successBg,
     paddingHorizontal: theme.spacing.md,
     paddingVertical: theme.spacing.xs + 2,
     borderRadius: theme.borderRadius.full,

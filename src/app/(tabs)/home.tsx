@@ -8,69 +8,69 @@ import { LinearGradient } from "expo-linear-gradient";
 import theme from "@/src/constants/theme";
 import { getAuthSession, UserData } from "@/src/services/authService";
 
-// Colorful menu items with pastel gradients
+// PINK PREMIUM menu items with pink gradients ONLY
 const MENU_ITEMS = [
   {
     id: 'produk',
     label: 'Produk',
     icon: 'cube' as const,
     route: '/produk',
-    gradient: [theme.colors.lavender, theme.colors.palePink],
-    iconColor: theme.colors.burgundy,
+    gradient: [theme.colors.softPink, theme.colors.blushPink],
+    iconColor: theme.colors.deepPink,
   },
   {
     id: 'pelanggan',
     label: 'Pelanggan',
     icon: 'people' as const,
     route: null,
-    gradient: [theme.colors.peach, theme.colors.cream],
-    iconColor: theme.colors.deepRose,
+    gradient: [theme.colors.blushPink, theme.colors.dustyPink],
+    iconColor: theme.colors.rosePink,
   },
   {
     id: 'supplier',
     label: 'Supplier',
     icon: 'business' as const,
     route: null,
-    gradient: [theme.colors.mint, theme.colors.sky],
-    iconColor: theme.colors.rose,
+    gradient: [theme.colors.dustyPink, theme.colors.rosePink],
+    iconColor: theme.colors.deepPink,
   },
   {
     id: 'barang-masuk',
     label: 'Barang Masuk',
     icon: 'arrow-down-circle' as const,
     route: null,
-    gradient: [theme.colors.sky, theme.colors.lavender],
-    iconColor: theme.colors.dustyPink,
+    gradient: [theme.colors.rosePink, theme.colors.blushPink],
+    iconColor: theme.colors.deepPink,
   },
   {
     id: 'barang-keluar',
     label: 'Barang Keluar',
     icon: 'arrow-up-circle' as const,
     route: null,
-    gradient: [theme.colors.palePink, theme.colors.peach],
-    iconColor: theme.colors.softPink,
+    gradient: [theme.colors.babyPink, theme.colors.softPink],
+    iconColor: theme.colors.rosePink,
   },
 ];
 
-// Colorful stats with gradients
+// PINK stats with pink gradients ONLY
 const STATS_DATA = [
   {
     id: 'products',
     label: 'Total Produk',
     value: '124',
     icon: 'cube' as const,
-    gradient: [theme.colors.lavender, '#F5EBFF'],
-    iconBg: theme.colors.lavenderDark,
-    iconColor: '#7C3AED',
+    gradient: [theme.colors.softPink, theme.colors.babyPink],
+    iconBg: '#FFFFFF',
+    iconColor: theme.colors.rosePink,
   },
   {
     id: 'transactions',
     label: 'Transaksi',
     value: '48',
     icon: 'receipt' as const,
-    gradient: [theme.colors.peach, '#FFF0E6'],
-    iconBg: theme.colors.peachDark,
-    iconColor: '#EA580C',
+    gradient: [theme.colors.blushPink, theme.colors.softPink],
+    iconBg: '#FFFFFF',
+    iconColor: theme.colors.deepPink,
   },
 ];
 
@@ -109,7 +109,7 @@ export default function HomeScreen() {
     return (
       <View style={homeStyles.container}>
         <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-          <ActivityIndicator size="large" color={theme.colors.burgundy} />
+          <ActivityIndicator size="large" color={theme.colors.primary} />
         </View>
       </View>
     );
@@ -121,10 +121,10 @@ export default function HomeScreen() {
         contentContainerStyle={homeStyles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Welcome Card - Burgundy Gradient */}
+        {/* Welcome Card - PINK GRADIENT */}
         <View style={homeStyles.welcomeCard}>
           <LinearGradient
-            colors={theme.gradients.burgundyDusty}
+            colors={theme.gradients.primary}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={homeStyles.welcomeGradient}
