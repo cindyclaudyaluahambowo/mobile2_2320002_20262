@@ -1,6 +1,5 @@
 // Production URL - Railway.app
-// GANTI dengan URL Railway Anda setelah deploy!
-export const API_BASE_URL = "https://mymart-api-production-xxxx.up.railway.app/api";
+export const API_BASE_URL = "https://laravel-2320002-20261-production.up.railway.app/api";
 export const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
 export const API_ENDPOINTS = {
