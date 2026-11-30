@@ -48,11 +48,12 @@ const DUMMY_TRANSAKSI = [
 
 export default function TransaksiScreen() {
   const getTransactionGradient = (index: number): [string, string] => {
+    // PINK ONLY gradients rotation
     const gradients = [
-      [theme.colors.lavender, theme.colors.lavenderDark],
-      [theme.colors.sky, theme.colors.skyDark],
-      [theme.colors.cream, theme.colors.creamDark],
-      [theme.colors.peach, theme.colors.peachDark],
+      [theme.colors.softPink, theme.colors.blushPink],
+      [theme.colors.blushPink, theme.colors.dustyPink],
+      [theme.colors.dustyPink, theme.colors.rosePink],
+      [theme.colors.babyPink, theme.colors.softPink],
     ];
     return gradients[index % gradients.length];
   };
@@ -81,9 +82,9 @@ export default function TransaksiScreen() {
       contentContainerStyle={styles.scrollContent} 
       showsVerticalScrollIndicator={false}
     >
-      {/* Header Card */}
+      {/* Header Card - PINK GRADIENT */}
       <LinearGradient
-        colors={[theme.colors.primary, theme.colors.primary + "DD"]}
+        colors={theme.gradients.primary}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.headerCard}
@@ -97,10 +98,10 @@ export default function TransaksiScreen() {
         </View>
       </LinearGradient>
 
-      {/* Stats Cards with Gradients */}
+      {/* Stats Cards with PINK Gradients */}
       <View style={styles.statsRow}>
         <LinearGradient
-          colors={[theme.colors.peach, theme.colors.peachDark]}
+          colors={[theme.colors.softPink, theme.colors.blushPink]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.statCard}
@@ -113,7 +114,7 @@ export default function TransaksiScreen() {
         </LinearGradient>
 
         <LinearGradient
-          colors={[theme.colors.mint, theme.colors.mintDark]}
+          colors={[theme.colors.dustyPink, theme.colors.rosePink]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.statCard}
@@ -216,11 +217,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 16,
     marginBottom: 16,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 8,
+    ...theme.shadows.pinkStrong,
   },
   headerIcon: {
     width: 44,
@@ -254,11 +251,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     borderRadius: 16,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    elevation: 6,
+    ...theme.shadows.pink,
   },
   statIconContainer: {
     width: 40,
@@ -309,13 +302,9 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 14,
     marginBottom: 12,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 10,
-    elevation: 5,
+    ...theme.shadows.md,
     borderWidth: 1,
-    borderColor: "#F3F4F6",
+    borderColor: theme.colors.border,
   },
   transactionHeader: {
     flexDirection: "row",
@@ -334,11 +323,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 3,
+    ...theme.shadows.sm,
   },
   transactionId: {
     fontSize: 14,

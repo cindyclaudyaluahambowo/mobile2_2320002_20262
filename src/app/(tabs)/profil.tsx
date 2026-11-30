@@ -284,20 +284,16 @@ export default function ProfilScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-        {/* Header Gradient Card */}
+        {/* Header Gradient Card - PINK */}
         <LinearGradient
-          colors={[theme.colors.primary, theme.colors.primary + "DD"]}
+          colors={theme.gradients.primary}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={{
             borderRadius: 16,
             padding: 20,
             marginBottom: 16,
-            shadowColor: theme.colors.primary,
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.3,
-            shadowRadius: 12,
-            elevation: 8,
+            ...theme.shadows.pinkStrong,
             alignItems: "center",
           }}
         >

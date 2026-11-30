@@ -118,13 +118,14 @@ const DUMMY_PRODUK = [
 export default function ProdukScreen() {
   const getCategoryGradient = (kategori: string): [string, string] => {
     const kat = kategori.toLowerCase();
-    if (kat.includes('minyak') || kat.includes('sembako')) return [theme.colors.peach, theme.colors.peachDark];
-    if (kat.includes('gula')) return [theme.colors.cream, theme.colors.creamDark];
-    if (kat.includes('minuman')) return [theme.colors.sky, theme.colors.skyDark];
-    if (kat.includes('protein')) return [theme.colors.lavender, theme.colors.lavenderDark];
-    if (kat.includes('mi')) return [theme.colors.mint, theme.colors.mintDark];
-    if (kat.includes('kebersihan') || kat.includes('perawatan')) return [theme.colors.lavender, theme.colors.lavenderDark];
-    return [theme.colors.peach, theme.colors.peachDark];
+    // ALL PINK gradients based on category
+    if (kat.includes('minyak') || kat.includes('sembako')) return [theme.colors.softPink, theme.colors.blushPink];
+    if (kat.includes('gula')) return [theme.colors.blushPink, theme.colors.dustyPink];
+    if (kat.includes('minuman')) return [theme.colors.dustyPink, theme.colors.rosePink];
+    if (kat.includes('protein')) return [theme.colors.babyPink, theme.colors.softPink];
+    if (kat.includes('mi')) return [theme.colors.rosePink, theme.colors.deepPink];
+    if (kat.includes('kebersihan') || kat.includes('perawatan')) return [theme.colors.softPink, theme.colors.dustyPink];
+    return [theme.colors.blushPink, theme.colors.rosePink];
   };
 
   const getProductIcon = (nama: string): any => {
@@ -164,9 +165,9 @@ export default function ProdukScreen() {
       contentContainerStyle={styles.scrollContent} 
       showsVerticalScrollIndicator={false}
     >
-      {/* Header Card */}
+      {/* Header Card - PINK GRADIENT */}
       <LinearGradient
-        colors={[theme.colors.primary, theme.colors.primary + "DD"]}
+        colors={theme.gradients.primary}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.headerCard}
@@ -253,11 +254,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 16,
     marginBottom: 16,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 8,
+    ...theme.shadows.pinkStrong,
   },
   headerIcon: {
     width: 44,
@@ -294,11 +291,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: "hidden",
     marginBottom: 12,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 5,
+    ...theme.shadows.md,
     position: "relative",
   },
   iconContainer: {
