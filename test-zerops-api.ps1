@@ -1,10 +1,10 @@
-# TEST RAILWAY API ENDPOINT
-# Ganti [YOUR-RAILWAY-URL] dengan URL Railway Anda
+# TEST ZEROPS API ENDPOINT
+# Ganti [YOUR-ZEROPS-URL] dengan URL Zerops Anda
 
-$RAILWAY_URL = "https://your-app.up.railway.app"  # GANTI INI!
+$ZEROPS_URL = "https://api-mymart-xxxxx.zerops.app"  # GANTI INI!
 
-Write-Host "🚀 Testing Railway API..." -ForegroundColor Cyan
-Write-Host "URL: $RAILWAY_URL/api/login" -ForegroundColor Yellow
+Write-Host "🚀 Testing Zerops API..." -ForegroundColor Cyan
+Write-Host "URL: $ZEROPS_URL/api/login" -ForegroundColor Yellow
 Write-Host ""
 
 $body = @{
@@ -13,7 +13,7 @@ $body = @{
 } | ConvertTo-Json
 
 try {
-    $response = Invoke-RestMethod -Uri "$RAILWAY_URL/api/login" `
+    $response = Invoke-RestMethod -Uri "$ZEROPS_URL/api/login" `
         -Method POST `
         -Body $body `
         -ContentType "application/json" `
@@ -24,7 +24,7 @@ try {
     Write-Host "Token: $($response.token)" -ForegroundColor Green
     Write-Host "User: $($response.user.name) - $($response.user.email)" -ForegroundColor Green
     Write-Host ""
-    Write-Host "🎉 RAILWAY API WORKING!" -ForegroundColor Green
+    Write-Host "🎉 ZEROPS API WORKING!" -ForegroundColor Green
     
 } catch {
     Write-Host "❌ LOGIN GAGAL!" -ForegroundColor Red
@@ -34,7 +34,7 @@ try {
     }
     Write-Host ""
     Write-Host "🔧 Troubleshooting:" -ForegroundColor Yellow
-    Write-Host "1. Pastikan Railway URL benar" -ForegroundColor White
-    Write-Host "2. Check Railway deployment logs" -ForegroundColor White
+    Write-Host "1. Pastikan Zerops URL benar" -ForegroundColor White
+    Write-Host "2. Check Zerops deployment logs" -ForegroundColor White
     Write-Host "3. Pastikan database migration sukses" -ForegroundColor White
 }
