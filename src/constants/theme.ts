@@ -1,58 +1,95 @@
 /**
- * Light Premium Theme
- * Soft Pink + Burgundy Palette
- * Bright, Clean, Elegant
+ * Premium Colorful Theme
+ * Burgundy + Dusty Pink + Pastel Accents
+ * Soft UI with Visual Depth
  */
 
 export const colors = {
-  // Primary - Burgundy Spectrum (For accents only)
-  burgundy: '#4B0F1E',          // Primary brand - buttons, active states
-  darkWine: '#6D1D32',          // Hover states
-  rose: '#8E2B44',              // Secondary actions
-  dustyPink: '#B23C59',         // Highlights
-  softPink: '#E07A94',          // Light accents
-  lightPink: '#F7D6DC',         // Subtle backgrounds
+  // Primary Burgundy Spectrum
+  burgundy: '#4B0F1E',
+  darkWine: '#6D1D32',
+  deepRose: '#8E2B44',
+  rose: '#B23C59',
+  dustyPink: '#CC5671',
+  softPink: '#E07A94',
+  lightPink: '#F7D6DC',
+  palePink: '#FFF1F3',
   
-  // Backgrounds - Light & Warm
-  background: '#FFF9F8',        // Main background - warm white
-  cardBg: '#FFFFFF',            // Card background - pure white
-  cardAlt: '#FFF1F3',           // Alternative card - soft pink
-  surface: '#FEFEFE',           // Surface white
+  // Aliases for compatibility
+  primary: '#4B0F1E',
+  accent: '#A5C9A1',
+  neutral: '#FFF9F8',
   
-  // Borders - Soft & Light
-  border: '#F0E2E5',            // Main border - soft pink gray
-  borderLight: '#F8F0F2',       // Very light border
-  divider: '#F5EBED',           // Divider line
+  // Pastel Accent Colors - for colorful cards
+  lavender: '#E6D5F0',
+  lavenderDark: '#D4B8E8',
+  peach: '#FFE4D6',
+  peachDark: '#FFD4BA',
+  mint: '#D4F0E0',
+  mintDark: '#B8E6CC',
+  cream: '#FFF8E8',
+  creamDark: '#FFEFD0',
+  sky: '#E0F2FE',
+  skyDark: '#BAE6FD',
   
-  // Text - High Contrast on Light
-  textPrimary: '#292529',       // Dark charcoal - main text
-  textSecondary: '#89858A',     // Muted gray - secondary text
-  textTertiary: '#B8B5B9',      // Light gray - tertiary text
-  textOnBurgundy: '#FFFFFF',    // White text on burgundy
+  // Backgrounds
+  background: '#FFF9F8',
+  cardBg: '#FFFFFF',
+  cardAlt: '#FFF1F3',
+  surface: '#FEFEFE',
   
-  // Semantic - Soft Pastels
-  success: '#7FB685',           // Soft green
-  successBg: '#F0F9F1',         // Light green background
-  warning: '#F4B860',           // Soft amber
-  warningBg: '#FFF8E8',         // Light amber background
-  error: '#E57373',             // Soft red
-  errorBg: '#FFF0F0',           // Light red background
-  info: '#64B5F6',              // Soft blue
-  infoBg: '#F0F7FF',            // Light blue background
+  // Borders
+  border: '#F0E2E5',
+  borderLight: '#F8F0F2',
+  divider: '#F5EBED',
   
-  // Shadows - Very Soft
-  shadow: 'rgba(75, 15, 30, 0.04)',     // Very light burgundy shadow
-  shadowMedium: 'rgba(75, 15, 30, 0.06)', // Light shadow
-  shadowDark: 'rgba(75, 15, 30, 0.08)',   // Medium shadow
+  // Text
+  textPrimary: '#292529',
+  textSecondary: '#89858A',
+  textTertiary: '#B8B5B9',
+  textOnDark: '#FFFFFF',
+  textOnBurgundy: '#FFFFFF',
+  
+  // Semantic
+  success: '#7FB685',
+  successBg: '#E8F5E9',
+  warning: '#F4B860',
+  warningBg: '#FFF8E1',
+  error: '#E57373',
+  errorBg: '#FFEBEE',
+  info: '#64B5F6',
+  infoBg: '#E3F2FD',
+  
+  // Shadows - Soft & Layered
+  shadow: 'rgba(75, 15, 30, 0.08)',
+  shadowMedium: 'rgba(75, 15, 30, 0.12)',
+  shadowDark: 'rgba(75, 15, 30, 0.16)',
+  shadowSoft: 'rgba(0, 0, 0, 0.06)',
 };
 
 export const gradients = {
-  burgundyRose: ['#4B0F1E', '#8E2B44'],
-  rosePink: ['#8E2B44', '#B23C59'],
-  pinkSoft: ['#B23C59', '#E07A94'],
-  softLight: ['#E07A94', '#F7D6DC'],
-  warmWhite: ['#FFFFFF', '#FFF9F8'],
-  pinkWhite: ['#FFF1F3', '#FFFFFF'],
+  // Burgundy gradients
+  burgundyWine: ['#4B0F1E', '#6D1D32'],
+  wineRose: ['#6D1D32', '#8E2B44'],
+  burgundyDusty: ['#4B0F1E', '#CC5671'],
+  
+  // Pink gradients
+  roseDusty: ['#B23C59', '#CC5671'],
+  dustySoft: ['#CC5671', '#E07A94'],
+  pinkLight: ['#E07A94', '#F7D6DC'],
+  palePink: ['#F7D6DC', '#FFF1F3'],
+  
+  // Pastel gradients for colorful cards
+  lavenderSoft: ['#E6D5F0', '#F5EBFF'],
+  peachSoft: ['#FFE4D6', '#FFF0E6'],
+  mintSoft: ['#D4F0E0', '#E8F7F0'],
+  creamSoft: ['#FFF8E8', '#FFFDF5'],
+  skySoft: ['#E0F2FE', '#F0F9FF'],
+  
+  // Combined gradients
+  sunset: ['#E07A94', '#FFE4D6'],
+  ocean: ['#D4F0E0', '#E0F2FE'],
+  warm: ['#FFF8E8', '#FFF1F3'],
 };
 
 export const spacing = {
@@ -66,11 +103,12 @@ export const spacing = {
 };
 
 export const borderRadius = {
+  xs: 8,
   sm: 12,
   base: 16,
   md: 20,
   lg: 24,
-  xl: 26,
+  xl: 28,
   xxl: 32,
   full: 9999,
 };
@@ -85,6 +123,7 @@ export const fontSize = {
   xxl: 24,
   xxxl: 28,
   huge: 32,
+  massive: 36,
 };
 
 export const fontWeight = {
@@ -96,35 +135,42 @@ export const fontWeight = {
   black: '900' as const,
 };
 
-// Soft shadows for light theme
+// Enhanced shadows for depth
 export const shadows = {
   xs: {
-    shadowColor: colors.shadow,
+    shadowColor: colors.shadowSoft,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 1,
     shadowRadius: 2,
     elevation: 1,
   },
   sm: {
-    shadowColor: colors.shadowMedium,
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 1,
-    shadowRadius: 4,
+    shadowRadius: 6,
     elevation: 2,
   },
   md: {
     shadowColor: colors.shadowMedium,
-    shadowOffset: { width: 0, height: 3 },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 1,
-    shadowRadius: 6,
+    shadowRadius: 10,
     elevation: 3,
   },
   lg: {
     shadowColor: colors.shadowDark,
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 1,
-    shadowRadius: 8,
-    elevation: 4,
+    shadowRadius: 14,
+    elevation: 5,
+  },
+  xl: {
+    shadowColor: colors.shadowDark,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 1,
+    shadowRadius: 20,
+    elevation: 7,
   },
 };
 

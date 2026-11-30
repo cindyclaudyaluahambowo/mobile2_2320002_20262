@@ -2,7 +2,7 @@ import { StyleSheet, Dimensions } from "react-native";
 import theme from "@/src/constants/theme";
 
 const { width } = Dimensions.get("window");
-const MENU_WIDTH = (width - theme.spacing.base * 3 - theme.spacing.md * 2) / 2;
+const MENU_WIDTH = (width - theme.spacing.base * 3 - theme.spacing.base) / 2;
 
 export const homeStyles = StyleSheet.create({
   container: {
@@ -14,30 +14,49 @@ export const homeStyles = StyleSheet.create({
     paddingBottom: 100,
   },
 
-  // Welcome Card - Light & Elegant
+  // Welcome Card - Gradient Header
   welcomeCard: {
-    backgroundColor: theme.colors.cardBg,
     borderRadius: theme.borderRadius.xl,
     padding: theme.spacing.xl,
     marginBottom: theme.spacing.lg,
-    ...theme.shadows.sm,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    ...theme.shadows.md,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  welcomeGradient: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  welcomeContent: {
+    position: 'relative',
+    zIndex: 1,
   },
   
-  // Status Badge - Soft Green
+  // Decorative circle
+  decorCircle: {
+    position: 'absolute',
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    top: -20,
+    right: -20,
+  },
+  
+  // Status Badge - Mint
   statusBadge: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.xs,
-    backgroundColor: theme.colors.successBg,
+    backgroundColor: theme.colors.mint,
     paddingHorizontal: theme.spacing.md,
     paddingVertical: theme.spacing.xs + 2,
     borderRadius: theme.borderRadius.full,
     marginBottom: theme.spacing.base,
-    borderWidth: 1,
-    borderColor: theme.colors.success + '20',
   },
   statusDot: {
     width: 6,
@@ -53,55 +72,68 @@ export const homeStyles = StyleSheet.create({
     textTransform: 'uppercase',
   },
 
-  // Greeting - Clear Hierarchy
+  // Greeting - White text on gradient
   greetingLabel: {
     fontSize: theme.fontSize.base,
     fontWeight: theme.fontWeight.medium,
-    color: theme.colors.textSecondary,
+    color: theme.colors.textOnDark,
+    opacity: 0.95,
     marginBottom: theme.spacing.xs,
   },
   userName: {
-    fontSize: theme.fontSize.xxxl,
+    fontSize: theme.fontSize.huge,
     fontWeight: theme.fontWeight.black,
-    color: theme.colors.burgundy,
+    color: theme.colors.textOnDark,
     marginBottom: theme.spacing.sm,
-    lineHeight: 36,
+    lineHeight: 40,
   },
   userEmail: {
     fontSize: theme.fontSize.sm,
     fontWeight: theme.fontWeight.medium,
-    color: theme.colors.textSecondary,
+    color: theme.colors.textOnDark,
+    opacity: 0.9,
     marginBottom: theme.spacing.base,
   },
   welcomeDescription: {
     fontSize: theme.fontSize.base,
     fontWeight: theme.fontWeight.regular,
-    color: theme.colors.textSecondary,
+    color: theme.colors.textOnDark,
+    opacity: 0.9,
     lineHeight: 22,
   },
 
-  // Info Cards - Soft Pastels
+  // Colorful Info Cards - Pastel backgrounds
   infoCardsRow: {
     flexDirection: 'row',
-    gap: theme.spacing.md,
+    gap: theme.spacing.base,
     marginBottom: theme.spacing.lg,
   },
   infoCard: {
     flex: 1,
-    backgroundColor: theme.colors.cardBg,
-    borderRadius: theme.borderRadius.base,
-    padding: theme.spacing.base,
-    ...theme.shadows.xs,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderRadius: theme.borderRadius.lg,
+    padding: theme.spacing.base + 4,
+    ...theme.shadows.sm,
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  infoCardGradient: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  infoCardContent: {
+    position: 'relative',
+    zIndex: 1,
   },
   infoCardIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: theme.borderRadius.sm,
+    width: 48,
+    height: 48,
+    borderRadius: theme.borderRadius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: theme.spacing.sm,
+    marginBottom: theme.spacing.md,
   },
   infoCardLabel: {
     fontSize: theme.fontSize.xs,
@@ -112,7 +144,7 @@ export const homeStyles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   infoCardValue: {
-    fontSize: theme.fontSize.xl,
+    fontSize: theme.fontSize.xxl,
     fontWeight: theme.fontWeight.black,
     color: theme.colors.textPrimary,
   },
@@ -133,39 +165,51 @@ export const homeStyles = StyleSheet.create({
     color: theme.colors.textSecondary,
   },
 
-  // Menu Grid - Light Cards
+  // Colorful Menu Cards
   menuGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.spacing.md,
+    gap: theme.spacing.base,
   },
   
   menuItem: {
     width: MENU_WIDTH,
-    aspectRatio: 1,
-    backgroundColor: theme.colors.cardBg,
-    borderRadius: theme.borderRadius.md,
+    aspectRatio: 1.1,
+    borderRadius: theme.borderRadius.lg,
     padding: theme.spacing.base,
     alignItems: 'center',
     justifyContent: 'center',
-    ...theme.shadows.xs,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    ...theme.shadows.sm,
+    position: 'relative',
+    overflow: 'hidden',
   },
   menuItemPressed: {
     transform: [{ scale: 0.96 }],
     opacity: 0.9,
   },
+  menuGradient: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  menuContent: {
+    position: 'relative',
+    zIndex: 1,
+    alignItems: 'center',
+  },
 
-  // Icon Container - Soft Colored Circles
+  // Large colored icon containers
   menuIconContainer: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: theme.spacing.md,
-    borderWidth: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    ...theme.shadows.xs,
   },
 
   menuLabel: {

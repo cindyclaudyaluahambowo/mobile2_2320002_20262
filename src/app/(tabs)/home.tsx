@@ -8,72 +8,69 @@ import { LinearGradient } from "expo-linear-gradient";
 import theme from "@/src/constants/theme";
 import { getAuthSession, UserData } from "@/src/services/authService";
 
-// Menu items with modern configuration
+// Colorful menu items with pastel gradients
 const MENU_ITEMS = [
   {
     id: 'produk',
     label: 'Produk',
-    icon: 'cube-outline' as const,
+    icon: 'cube' as const,
     route: '/produk',
-    gradient: [theme.colors.burgundy, theme.colors.darkWine],
-    iconBg: theme.colors.burgundy + '15',
+    gradient: [theme.colors.lavender, theme.colors.palePink],
     iconColor: theme.colors.burgundy,
   },
   {
     id: 'pelanggan',
     label: 'Pelanggan',
-    icon: 'people-outline' as const,
+    icon: 'people' as const,
     route: null,
-    gradient: [theme.colors.rose, theme.colors.dustyPink],
-    iconBg: theme.colors.rose + '15',
-    iconColor: theme.colors.rose,
+    gradient: [theme.colors.peach, theme.colors.cream],
+    iconColor: theme.colors.deepRose,
   },
   {
     id: 'supplier',
     label: 'Supplier',
-    icon: 'business-outline' as const,
+    icon: 'business' as const,
     route: null,
-    gradient: [theme.colors.dustyPink, theme.colors.softPink],
-    iconBg: theme.colors.dustyPink + '15',
-    iconColor: theme.colors.dustyPink,
+    gradient: [theme.colors.mint, theme.colors.sky],
+    iconColor: theme.colors.rose,
   },
   {
     id: 'barang-masuk',
     label: 'Barang Masuk',
-    icon: 'arrow-down-circle-outline' as const,
+    icon: 'arrow-down-circle' as const,
     route: null,
-    gradient: [theme.colors.softPink, theme.colors.lightPink],
-    iconBg: theme.colors.softPink + '15',
-    iconColor: theme.colors.softPink,
+    gradient: [theme.colors.sky, theme.colors.lavender],
+    iconColor: theme.colors.dustyPink,
   },
   {
     id: 'barang-keluar',
     label: 'Barang Keluar',
-    icon: 'arrow-up-circle-outline' as const,
+    icon: 'arrow-up-circle' as const,
     route: null,
-    gradient: [theme.colors.deepRose, theme.colors.rose],
-    iconBg: theme.colors.deepRose + '15',
-    iconColor: theme.colors.deepRose,
+    gradient: [theme.colors.palePink, theme.colors.peach],
+    iconColor: theme.colors.softPink,
   },
 ];
 
-// Dummy stats data (replace with real data when available)
+// Colorful stats with gradients
 const STATS_DATA = [
   {
     id: 'products',
-    label: 'Produk',
+    label: 'Total Produk',
     value: '124',
     icon: 'cube' as const,
-    iconBg: theme.colors.burgundy + '15',
-    iconColor: theme.colors.burgundy,
+    gradient: [theme.colors.lavender, '#F5EBFF'],
+    iconBg: theme.colors.lavenderDark,
+    iconColor: '#7C3AED',
   },
   {
     id: 'transactions',
     label: 'Transaksi',
     value: '48',
     icon: 'receipt' as const,
-    iconBg: theme.colors.rose + '15',
-    iconColor: theme.colors.rose,
+    gradient: [theme.colors.peach, '#FFF0E6'],
+    iconBg: theme.colors.peachDark,
+    iconColor: '#EA580C',
   },
 ];
 
@@ -105,10 +102,6 @@ export default function HomeScreen() {
   const handleMenuPress = (menuLabel: string, targetRoute: string | null) => {
     if (targetRoute) {
       router.push(targetRoute as any);
-    } else {
-      // Alert replaced with console for cleaner UX
-      console.log(`${menuLabel} - Feature in development`);
-      // You can add a toast notification here instead
     }
   };
 
@@ -128,41 +121,59 @@ export default function HomeScreen() {
         contentContainerStyle={homeStyles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Welcome Section - Light Card */}
+        {/* Welcome Card - Burgundy Gradient */}
         <View style={homeStyles.welcomeCard}>
-          {/* Status Badge */}
-          <View style={homeStyles.statusBadge}>
-            <View style={homeStyles.statusDot} />
-            <Text style={homeStyles.statusText}>Online</Text>
-          </View>
+          <LinearGradient
+            colors={theme.gradients.burgundyDusty}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={homeStyles.welcomeGradient}
+          />
+          <View style={homeStyles.decorCircle} />
+          
+          <View style={homeStyles.welcomeContent}>
+            {/* Status Badge */}
+            <View style={homeStyles.statusBadge}>
+              <View style={homeStyles.statusDot} />
+              <Text style={homeStyles.statusText}>Online</Text>
+            </View>
 
-          {/* Greeting */}
-          <Text style={homeStyles.greetingLabel}>Selamat Datang,</Text>
-          <Text style={homeStyles.userName} numberOfLines={2}>
-            {user?.name || "Pengguna"}
-          </Text>
-          <Text style={homeStyles.userEmail} numberOfLines={1}>
-            {user?.email || "user@example.com"}
-          </Text>
-          <Text style={homeStyles.welcomeDescription}>
-            Kelola operasional minimarket Anda dengan mudah dan efisien
-          </Text>
+            {/* Greeting */}
+            <Text style={homeStyles.greetingLabel}>Selamat Datang,</Text>
+            <Text style={homeStyles.userName} numberOfLines={2}>
+              {user?.name || "Pengguna"}
+            </Text>
+            <Text style={homeStyles.userEmail} numberOfLines={1}>
+              {user?.email || "user@example.com"}
+            </Text>
+            <Text style={homeStyles.welcomeDescription}>
+              Kelola operasional minimarket dengan mudah dan efisien
+            </Text>
+          </View>
         </View>
 
-        {/* Info Cards - Quick Stats */}
+        {/* Colorful Stats Cards */}
         <View style={homeStyles.infoCardsRow}>
           {STATS_DATA.map((stat) => (
             <View key={stat.id} style={homeStyles.infoCard}>
-              <View
-                style={[
-                  homeStyles.infoCardIcon,
-                  { backgroundColor: stat.iconBg },
-                ]}
-              >
-                <Ionicons name={stat.icon} size={20} color={stat.iconColor} />
+              <LinearGradient
+                colors={stat.gradient}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={homeStyles.infoCardGradient}
+              />
+              <View style={homeStyles.infoCardContent}>
+                <View
+                  style={[
+                    homeStyles.infoCardIcon,
+                    { backgroundColor: stat.iconBg },
+                  ]}
+                >
+                  <Ionicons name={stat.icon} size={22} color={stat.iconColor} />
+                </View>
+                <Text style={homeStyles.infoCardLabel}>{stat.label}</Text>
+                <Text style={homeStyles.infoCardValue}>{stat.value}</Text>
               </View>
-              <Text style={homeStyles.infoCardLabel}>{stat.label}</Text>
-              <Text style={homeStyles.infoCardValue}>{stat.value}</Text>
             </View>
           ))}
         </View>
@@ -175,7 +186,7 @@ export default function HomeScreen() {
           </Text>
         </View>
 
-        {/* Menu Grid - Light Cards */}
+        {/* Colorful Menu Grid */}
         <View style={homeStyles.menuGrid}>
           {MENU_ITEMS.map((item) => (
             <Pressable
@@ -186,30 +197,27 @@ export default function HomeScreen() {
               ]}
               onPress={() => handleMenuPress(item.label, item.route)}
             >
-              {/* Icon Container */}
-              <View
-                style={[
-                  homeStyles.menuIconContainer,
-                  {
-                    backgroundColor: item.iconBg,
-                    borderColor: item.iconColor + '30',
-                  },
-                ]}
-              >
-                <Ionicons
-                  name={item.icon}
-                  size={32}
-                  color={item.iconColor}
-                />
+              <LinearGradient
+                colors={item.gradient}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={homeStyles.menuGradient}
+              />
+              
+              <View style={homeStyles.menuContent}>
+                <View style={homeStyles.menuIconContainer}>
+                  <Ionicons
+                    name={item.icon}
+                    size={36}
+                    color={item.iconColor}
+                  />
+                </View>
+                <Text style={homeStyles.menuLabel}>{item.label}</Text>
               </View>
-
-              {/* Label */}
-              <Text style={homeStyles.menuLabel}>{item.label}</Text>
             </Pressable>
           ))}
         </View>
 
-        {/* Bottom Spacer */}
         <View style={homeStyles.bottomSpacer} />
       </ScrollView>
     </SafeAreaView>
