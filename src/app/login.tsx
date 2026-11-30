@@ -2,7 +2,6 @@ import { router } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
-  Dimensions,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -18,11 +17,15 @@ import { Ionicons } from "@expo/vector-icons";
 import theme from "@/src/constants/theme";
 import { loginApi, saveAuthSession } from "@/src/services/authService";
 import MyMartLogo from "@/src/components/MyMartLogo";
-import InteractiveBranding from "@/src/components/InteractiveBranding";
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const IS_TABLET = SCREEN_WIDTH >= 768;
-
+/**
+ * REFINED LOGIN SCREEN - MINIMALIST & CLEAN
+ * - Single branding section (logo + title + tagline)
+ * - Clean white login card as main focus
+ * - No redundant elements
+ * - Better spacing & hierarchy
+ * - Professional & elegant design
+ */
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -54,150 +57,6 @@ export default function LoginScreen() {
     }
   };
 
-  const renderLoginForm = () => (
-    <View style={styles.loginCard}>
-      <LinearGradient
-        colors={['#FFFFFF', '#FFFFFFEE']}
-        style={styles.loginCardGradient}
-      >
-        {/* Logo Header */}
-        <View style={styles.logoContainer}>
-          <MyMartLogo size={68} variant="icon" />
-          <Text style={styles.loginTitle}>MyMart</Text>
-          <Text style={styles.loginSubtitle}>Login ke Dashboard</Text>
-        </View>
-
-        {/* Error Message */}
-        {error ? (
-          <View style={styles.errorContainer}>
-            <Ionicons name="alert-circle" size={18} color={theme.colors.error} />
-            <Text style={styles.errorText}>{error}</Text>
-          </View>
-        ) : null}
-
-        {/* Email Input */}
-        <View style={styles.formGroup}>
-          <Text style={styles.formLabel}>Email</Text>
-          <View
-            style={[
-              styles.inputContainer,
-              emailFocused && styles.inputContainerFocused,
-            ]}
-          >
-            <Ionicons
-              name="mail-outline"
-              size={20}
-              color={emailFocused ? theme.colors.rosePink : theme.colors.textTertiary}
-              style={{ marginRight: 12 }}
-            />
-            <TextInput
-              style={styles.textInput}
-              placeholder="nama@email.com"
-              placeholderTextColor={theme.colors.textTertiary}
-              value={email}
-              onChangeText={(text) => {
-                setEmail(text);
-                setError("");
-              }}
-              onFocus={() => setEmailFocused(true)}
-              onBlur={() => setEmailFocused(false)}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              editable={!loading}
-            />
-          </View>
-        </View>
-
-        {/* Password Input */}
-        <View style={styles.formGroup}>
-          <Text style={styles.formLabel}>Password</Text>
-          <View
-            style={[
-              styles.inputContainer,
-              passwordFocused && styles.inputContainerFocused,
-            ]}
-          >
-            <Ionicons
-              name="lock-closed-outline"
-              size={20}
-              color={passwordFocused ? theme.colors.rosePink : theme.colors.textTertiary}
-              style={{ marginRight: 12 }}
-            />
-            <TextInput
-              style={styles.textInput}
-              placeholder="Masukkan password"
-              placeholderTextColor={theme.colors.textTertiary}
-              value={password}
-              onChangeText={(text) => {
-                setPassword(text);
-                setError("");
-              }}
-              onFocus={() => setPasswordFocused(true)}
-              onBlur={() => setPasswordFocused(false)}
-              secureTextEntry={!showPassword}
-              editable={!loading}
-            />
-            <Pressable
-              onPress={() => setShowPassword(!showPassword)}
-              style={styles.eyeToggle}
-            >
-              <Ionicons
-                name={showPassword ? "eye-off-outline" : "eye-outline"}
-                size={20}
-                color={theme.colors.textSecondary}
-              />
-            </Pressable>
-          </View>
-        </View>
-
-        {/* Login Button */}
-        <Pressable
-          style={({ pressed }) => [
-            styles.buttonPrimary,
-            pressed && styles.buttonPrimaryPressed,
-            loading && styles.buttonPrimaryDisabled,
-          ]}
-          onPress={handleLogin}
-          disabled={loading}
-        >
-          <LinearGradient
-            colors={theme.gradients.primary}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.buttonGradient}
-          >
-            {loading ? (
-              <View style={styles.loadingContainer}>
-                <ActivityIndicator size="small" color="#fff" />
-                <Text style={styles.buttonText}>Memproses...</Text>
-              </View>
-            ) : (
-              <View style={styles.buttonContent}>
-                <Text style={styles.buttonText}>Masuk ke Dashboard</Text>
-                <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
-              </View>
-            )}
-          </LinearGradient>
-        </Pressable>
-
-        {/* Register Link */}
-        <View style={styles.footerContainer}>
-          <Text style={styles.footerText}>Belum punya akun?</Text>
-          <Pressable
-            onPress={() => router.push("/register")}
-            disabled={loading}
-          >
-            <Text style={styles.footerLink}>Daftar Sekarang</Text>
-          </Pressable>
-        </View>
-
-        {/* Decorative Elements */}
-        <View style={styles.decorDot1} />
-        <View style={styles.decorDot2} />
-      </LinearGradient>
-    </View>
-  );
-
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -216,33 +75,149 @@ export default function LoginScreen() {
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
             >
-              {IS_TABLET ? (
-                // TABLET/DESKTOP: Two Column Layout
-                <View style={styles.twoColumnLayout}>
-                  {/* Left: Interactive Branding */}
-                  <View style={styles.brandingSection}>
-                    <InteractiveBranding />
+              <View style={styles.contentContainer}>
+                {/* BRANDING SECTION - Single, Clean, No Repetition */}
+                <View style={styles.brandingSection}>
+                  <MyMartLogo size={80} variant="icon" />
+                  <Text style={styles.brandTitle}>MyMart</Text>
+                  <Text style={styles.brandTagline}>Sistem Manajemen Minimarket</Text>
+                </View>
+
+                {/* LOGIN CARD - Main Focus, Clean White Card */}
+                <View style={styles.loginCard}>
+                  {/* Card Header */}
+                  <View style={styles.cardHeader}>
+                    <Text style={styles.cardTitle}>Login ke Dashboard</Text>
+                    <Text style={styles.cardSubtitle}>
+                      Masuk untuk mengelola minimarket Anda
+                    </Text>
                   </View>
-                  
-                  {/* Right: Login Form */}
-                  <View style={styles.formSection}>
-                    {renderLoginForm()}
+
+                  {/* Error Message */}
+                  {error ? (
+                    <View style={styles.errorContainer}>
+                      <Ionicons name="alert-circle" size={18} color={theme.colors.error} />
+                      <Text style={styles.errorText}>{error}</Text>
+                    </View>
+                  ) : null}
+
+                  {/* Email Input */}
+                  <View style={styles.formGroup}>
+                    <Text style={styles.inputLabel}>Email</Text>
+                    <View
+                      style={[
+                        styles.inputContainer,
+                        emailFocused && styles.inputContainerFocused,
+                      ]}
+                    >
+                      <Ionicons
+                        name="mail-outline"
+                        size={20}
+                        color={emailFocused ? theme.colors.rosePink : theme.colors.textTertiary}
+                        style={styles.inputIcon}
+                      />
+                      <TextInput
+                        style={styles.textInput}
+                        placeholder="nama@email.com"
+                        placeholderTextColor={theme.colors.textTertiary}
+                        value={email}
+                        onChangeText={(text) => {
+                          setEmail(text);
+                          setError("");
+                        }}
+                        onFocus={() => setEmailFocused(true)}
+                        onBlur={() => setEmailFocused(false)}
+                        keyboardType="email-address"
+                        autoCapitalize="none"
+                        editable={!loading}
+                      />
+                    </View>
+                  </View>
+
+                  {/* Password Input */}
+                  <View style={styles.formGroup}>
+                    <Text style={styles.inputLabel}>Password</Text>
+                    <View
+                      style={[
+                        styles.inputContainer,
+                        passwordFocused && styles.inputContainerFocused,
+                      ]}
+                    >
+                      <Ionicons
+                        name="lock-closed-outline"
+                        size={20}
+                        color={passwordFocused ? theme.colors.rosePink : theme.colors.textTertiary}
+                        style={styles.inputIcon}
+                      />
+                      <TextInput
+                        style={styles.textInput}
+                        placeholder="Masukkan password"
+                        placeholderTextColor={theme.colors.textTertiary}
+                        value={password}
+                        onChangeText={(text) => {
+                          setPassword(text);
+                          setError("");
+                        }}
+                        onFocus={() => setPasswordFocused(true)}
+                        onBlur={() => setPasswordFocused(false)}
+                        secureTextEntry={!showPassword}
+                        editable={!loading}
+                      />
+                      <Pressable
+                        onPress={() => setShowPassword(!showPassword)}
+                        style={styles.eyeButton}
+                      >
+                        <Ionicons
+                          name={showPassword ? "eye-off-outline" : "eye-outline"}
+                          size={20}
+                          color={theme.colors.textSecondary}
+                        />
+                      </Pressable>
+                    </View>
+                  </View>
+
+                  {/* Login Button */}
+                  <Pressable
+                    style={({ pressed }) => [
+                      styles.loginButton,
+                      pressed && styles.loginButtonPressed,
+                      loading && styles.loginButtonDisabled,
+                    ]}
+                    onPress={handleLogin}
+                    disabled={loading}
+                  >
+                    <LinearGradient
+                      colors={theme.gradients.primary}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                      style={styles.loginButtonGradient}
+                    >
+                      {loading ? (
+                        <View style={styles.loadingContainer}>
+                          <ActivityIndicator size="small" color="#FFFFFF" />
+                          <Text style={styles.buttonText}>Memproses...</Text>
+                        </View>
+                      ) : (
+                        <View style={styles.buttonContent}>
+                          <Text style={styles.buttonText}>Masuk ke Dashboard</Text>
+                          <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
+                        </View>
+                      )}
+                    </LinearGradient>
+                  </Pressable>
+
+                  {/* Register Link */}
+                  <View style={styles.footerSection}>
+                    <Text style={styles.footerText}>Belum punya akun?</Text>
+                    <Pressable
+                      onPress={() => router.push("/register")}
+                      disabled={loading}
+                    >
+                      <Text style={styles.footerLink}>Daftar Sekarang</Text>
+                    </Pressable>
                   </View>
                 </View>
-              ) : (
-                // MOBILE: Stacked Layout
-                <View style={styles.mobileLayout}>
-                  {/* Top: Compact Branding */}
-                  <View style={styles.mobileBrandingHeader}>
-                    <MyMartLogo size={60} variant="icon" />
-                    <Text style={styles.mobileBrandTitle}>MyMart</Text>
-                    <Text style={styles.mobileBrandSubtitle}>Sistem Manajemen Minimarket</Text>
-                  </View>
-                  
-                  {/* Bottom: Login Form */}
-                  {renderLoginForm()}
-                </View>
-              )}
+              </View>
             </ScrollView>
           </KeyboardAvoidingView>
         </SafeAreaView>
@@ -261,86 +236,67 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    padding: IS_TABLET ? 32 : 20,
-    paddingBottom: IS_TABLET ? 32 : 40,
-  },
-  
-  // === TWO COLUMN LAYOUT (Tablet/Desktop) ===
-  twoColumnLayout: {
-    flexDirection: 'row',
-    gap: 32,
-    minHeight: 600,
-  },
-  brandingSection: {
-    flex: 1.2,
     justifyContent: 'center',
+    padding: 20,
+    paddingVertical: 40,
   },
-  formSection: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+  contentContainer: {
+    maxWidth: 440,
+    width: '100%',
+    alignSelf: 'center',
   },
 
-  // === MOBILE LAYOUT ===
-  mobileLayout: {
-    gap: 32,
-  },
-  mobileBrandingHeader: {
+  // === BRANDING SECTION (Clean & Single - No Repetition) ===
+  brandingSection: {
     alignItems: 'center',
-    paddingVertical: 24,
+    marginBottom: 40,
   },
-  mobileBrandTitle: {
-    fontSize: 32,
+  brandTitle: {
+    fontSize: 36,
     fontWeight: '900',
     color: theme.colors.deepPink,
     marginTop: 16,
     marginBottom: 4,
     letterSpacing: -0.5,
   },
-  mobileBrandSubtitle: {
-    fontSize: 14,
+  brandTagline: {
+    fontSize: 15,
     fontWeight: '600',
     color: theme.colors.textSecondary,
     textAlign: 'center',
   },
 
-  // === LOGIN CARD ===
+  // === LOGIN CARD (Main Focus - Clean White Card) ===
   loginCard: {
-    width: '100%',
-    maxWidth: 440,
-    borderRadius: 24,
-    overflow: 'hidden',
-    ...theme.shadows.xl,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 28,
+    ...theme.shadows.lg,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
-  loginCardGradient: {
-    padding: 32,
-    position: 'relative',
+  cardHeader: {
+    marginBottom: 28,
   },
-
-  // === LOGO & HEADER ===
-  logoContainer: {
-    alignItems: 'center',
-    marginBottom: 32,
-  },
-  loginTitle: {
-    fontSize: 28,
+  cardTitle: {
+    fontSize: 24,
     fontWeight: '900',
-    color: theme.colors.deepPink,
-    marginTop: 16,
-    marginBottom: 4,
-    letterSpacing: -0.5,
+    color: theme.colors.textPrimary,
+    marginBottom: 6,
+    letterSpacing: -0.3,
   },
-  loginSubtitle: {
+  cardSubtitle: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '500',
     color: theme.colors.textSecondary,
+    lineHeight: 20,
   },
 
   // === ERROR MESSAGE ===
   errorContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
     backgroundColor: theme.colors.errorBg,
     borderRadius: 12,
     padding: 12,
@@ -353,35 +309,37 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: theme.colors.error,
     fontWeight: '600',
+    lineHeight: 18,
   },
 
   // === FORM INPUTS ===
   formGroup: {
     marginBottom: 20,
   },
-  formLabel: {
+  inputLabel: {
     fontSize: 13,
     fontWeight: '700',
     color: theme.colors.textPrimary,
     marginBottom: 8,
-    letterSpacing: 0.3,
-    textTransform: 'uppercase',
+    letterSpacing: 0.2,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: theme.colors.cardBg,
-    borderRadius: 14,
-    paddingHorizontal: 16,
-    height: 56,
-    borderWidth: 2,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    height: 52,
+    borderWidth: 1.5,
     borderColor: theme.colors.border,
-    ...theme.shadows.sm,
   },
   inputContainerFocused: {
     borderColor: theme.colors.rosePink,
     backgroundColor: theme.colors.cardBg,
     ...theme.shadows.pink,
+  },
+  inputIcon: {
+    marginRight: 10,
   },
   textInput: {
     flex: 1,
@@ -389,29 +347,29 @@ const styles = StyleSheet.create({
     color: theme.colors.textPrimary,
     fontWeight: '600',
   },
-  eyeToggle: {
-    padding: 8,
-    marginLeft: 8,
+  eyeButton: {
+    padding: 6,
+    marginLeft: 6,
   },
 
-  // === BUTTON ===
-  buttonPrimary: {
-    borderRadius: 14,
+  // === LOGIN BUTTON ===
+  loginButton: {
+    borderRadius: 12,
     overflow: 'hidden',
     marginTop: 8,
-    marginBottom: 24,
+    marginBottom: 20,
   },
-  buttonGradient: {
-    height: 56,
+  loginButtonGradient: {
+    height: 52,
     alignItems: 'center',
     justifyContent: 'center',
-    ...theme.shadows.pinkStrong,
+    ...theme.shadows.pink,
   },
-  buttonPrimaryPressed: {
+  loginButtonPressed: {
     opacity: 0.9,
     transform: [{ scale: 0.98 }],
   },
-  buttonPrimaryDisabled: {
+  loginButtonDisabled: {
     opacity: 0.6,
   },
   buttonContent: {
@@ -420,23 +378,24 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '900',
     color: '#FFFFFF',
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
   },
   loadingContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
 
   // === FOOTER ===
-  footerContainer: {
+  footerSection: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     gap: 6,
+    paddingTop: 8,
   },
   footerText: {
     fontSize: 14,
@@ -447,25 +406,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '900',
     color: theme.colors.rosePink,
-  },
-
-  // === DECORATIVE ELEMENTS ===
-  decorDot1: {
-    position: 'absolute',
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: theme.colors.softPink + '20',
-    top: -20,
-    right: -20,
-  },
-  decorDot2: {
-    position: 'absolute',
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: theme.colors.blushPink + '15',
-    bottom: -15,
-    left: -15,
   },
 });
