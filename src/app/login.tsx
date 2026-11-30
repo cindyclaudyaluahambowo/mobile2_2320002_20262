@@ -10,6 +10,8 @@ import {
   TextInput,
   View,
   StyleSheet,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -18,14 +20,6 @@ import theme from "@/src/constants/theme";
 import { loginApi, saveAuthSession } from "@/src/services/authService";
 import MyMartLogo from "@/src/components/MyMartLogo";
 
-/**
- * REFINED LOGIN SCREEN - MINIMALIST & CLEAN
- * - Single branding section (logo + title + tagline)
- * - Clean white login card as main focus
- * - No redundant elements
- * - Better spacing & hierarchy
- * - Professional & elegant design
- */
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -58,34 +52,32 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <LinearGradient
-        colors={theme.gradients.softBg}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 0, y: 1 }}
-        style={styles.gradientBackground}
-      >
-        <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
-          <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? "padding" : undefined}
-            style={{ flex: 1 }}
-            keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 0}
-          >
-            <ScrollView
-              contentContainerStyle={styles.scrollContent}
-              showsVerticalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled"
-              bounces={false}
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <View style={styles.container}>
+        <LinearGradient
+          colors={theme.gradients.softBg}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 1 }}
+          style={styles.gradientBackground}
+        >
+          <SafeAreaView style={styles.safeArea} edges={["top"]}>
+            <KeyboardAvoidingView
+              behavior={Platform.OS === "ios" ? "padding" : undefined}
+              style={styles.keyboardAvoidingView}
             >
-              <View style={styles.contentContainer}>
-                {/* BRANDING SECTION - Single, Clean, No Repetition */}
+              <ScrollView
+                contentContainerStyle={styles.scrollContent}
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+              >
+                {/* BRANDING SECTION */}
                 <View style={styles.brandingSection}>
                   <MyMartLogo size={80} variant="icon" />
                   <Text style={styles.brandTitle}>MyMart</Text>
                   <Text style={styles.brandTagline}>Sistem Manajemen Minimarket</Text>
                 </View>
 
-                {/* LOGIN CARD - Main Focus, Clean White Card */}
+                {/* LOGIN CARD */}
                 <View style={styles.loginCard}>
                   {/* Card Header */}
                   <View style={styles.cardHeader}>
@@ -108,10 +100,9 @@ export default function LoginScreen() {
                     <Text style={styles.inputLabel}>Email</Text>
                     <View
                       style={[
-                        styles.inputContainer,
-                        emailFocused && styles.inputContainerFocused,
+                        styles.inputWrapper,
+                        emailFocused && styles.inputWrapperFocused,
                       ]}
-                      pointerEvents="box-none"
                     >
                       <Ionicons
                         name="mail-outline"
@@ -135,6 +126,7 @@ export default function LoginScreen() {
                         autoCorrect={false}
                         editable={!loading}
                         returnKeyType="next"
+                        blurOnSubmit={false}
                       />
                     </View>
                   </View>
@@ -144,10 +136,9 @@ export default function LoginScreen() {
                     <Text style={styles.inputLabel}>Password</Text>
                     <View
                       style={[
-                        styles.inputContainer,
-                        passwordFocused && styles.inputContainerFocused,
+                        styles.inputWrapper,
+                        passwordFocused && styles.inputWrapperFocused,
                       ]}
-                      pointerEvents="box-none"
                     >
                       <Ionicons
                         name="lock-closed-outline"
@@ -176,6 +167,7 @@ export default function LoginScreen() {
                       <Pressable
                         onPress={() => setShowPassword(!showPassword)}
                         style={styles.eyeButton}
+                        hitSlop={10}
                       >
                         <Ionicons
                           name={showPassword ? "eye-off-outline" : "eye-outline"}
@@ -222,17 +214,18 @@ export default function LoginScreen() {
                     <Pressable
                       onPress={() => router.push("/register")}
                       disabled={loading}
+                      hitSlop={10}
                     >
                       <Text style={styles.footerLink}>Daftar Sekarang</Text>
                     </Pressable>
                   </View>
                 </View>
-              </View>
-            </ScrollView>
-          </KeyboardAvoidingView>
-        </SafeAreaView>
-      </LinearGradient>
-    </View>
+              </ScrollView>
+            </KeyboardAvoidingView>
+          </SafeAreaView>
+        </LinearGradient>
+      </View>
+    </TouchableWithoutFeedback>
   );
 }
 
@@ -244,21 +237,20 @@ const styles = StyleSheet.create({
   gradientBackground: {
     flex: 1,
   },
+  safeArea: {
+    flex: 1,
+  },
+  keyboardAvoidingView: {
+    flex: 1,
+  },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: 20,
-    paddingTop: 40,
-    paddingBottom: 40,
-  },
-  contentContainer: {
-    maxWidth: 440,
-    width: '100%',
-    alignSelf: 'center',
-    minHeight: 600,
+    paddingVertical: 40,
     justifyContent: 'center',
   },
 
-  // === BRANDING SECTION (Clean & Single - No Repetition) ===
+  // === BRANDING SECTION ===
   brandingSection: {
     alignItems: 'center',
     marginBottom: 40,
@@ -278,11 +270,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 
-  // === LOGIN CARD (Main Focus - Clean White Card) ===
+  // === LOGIN CARD ===
   loginCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 28,
+    maxWidth: 440,
+    width: '100%',
+    alignSelf: 'center',
     ...theme.shadows.lg,
     borderWidth: 1,
     borderColor: theme.colors.border,
@@ -324,7 +319,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 
-  // === FORM INPUTS ===
+  // === FORM INPUTS (SIMPLIFIED - NO BLOCKING) ===
   formGroup: {
     marginBottom: 20,
   },
@@ -335,19 +330,19 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     letterSpacing: 0.2,
   },
-  inputContainer: {
+  inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: theme.colors.cardBg,
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     paddingHorizontal: 14,
     height: 52,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
   },
-  inputContainerFocused: {
+  inputWrapperFocused: {
     borderColor: theme.colors.rosePink,
-    backgroundColor: theme.colors.cardBg,
+    borderWidth: 2,
     ...theme.shadows.pink,
   },
   inputIcon: {
@@ -358,6 +353,8 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: theme.colors.textPrimary,
     fontWeight: '600',
+    paddingVertical: 0,
+    height: '100%',
   },
   eyeButton: {
     padding: 6,
