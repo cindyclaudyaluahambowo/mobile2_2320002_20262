@@ -9,6 +9,7 @@ import {
   View,
   StyleSheet,
   Platform,
+  KeyboardAvoidingView,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -55,10 +56,16 @@ export default function LoginScreen() {
         style={styles.gradient}
       >
         <SafeAreaView style={styles.safeArea}>
-          <ScrollView 
-            contentContainerStyle={styles.scroll}
-            keyboardShouldPersistTaps="always"
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={styles.keyboardView}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
           >
+            <ScrollView 
+              contentContainerStyle={styles.scroll}
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+            >
             {/* BRANDING */}
             <View style={styles.branding}>
               <MyMartLogo size={80} variant="icon" />
@@ -162,7 +169,8 @@ export default function LoginScreen() {
                 </Pressable>
               </View>
             </View>
-          </ScrollView>
+            </ScrollView>
+          </KeyboardAvoidingView>
         </SafeAreaView>
       </LinearGradient>
     </View>
@@ -179,16 +187,20 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
+  keyboardView: {
+    flex: 1,
+  },
   scroll: {
     flexGrow: 1,
     padding: 20,
     justifyContent: 'center',
+    minHeight: '100%',
   },
   
   // BRANDING
   branding: {
     alignItems: 'center',
-    marginBottom: 40,
+    marginBottom: 32,
   },
   title: {
     fontSize: 36,
