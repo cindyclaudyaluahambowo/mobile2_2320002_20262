@@ -88,7 +88,7 @@ export default function FloatingTabBar({ state, descriptors }: any) {
                         <Ionicons
                           name={getIcon() as any}
                           size={24}
-                          color={theme.colors.burgundy}
+                          color={theme.colors.primary}
                         />
                       </View>
                       <Text style={styles.labelActive}>
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.cardBg,
     borderRadius: theme.borderRadius.lg,
     height: 70,
-    ...theme.shadows.md,
+    ...theme.shadows.lg,
     borderWidth: 1,
     borderColor: theme.colors.border,
   },
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   
-  // Active Tab - Burgundy
+  // === ACTIVE TAB - PINK THEME ===
   activeTab: {
     alignItems: "center",
     justifyContent: "center",
@@ -164,26 +164,27 @@ const styles = StyleSheet.create({
     width: 32,
     height: 3,
     borderRadius: theme.borderRadius.full,
-    backgroundColor: theme.colors.burgundy,
+    backgroundColor: theme.colors.primary,
   },
   activeIconContainer: {
     width: 48,
     height: 48,
     borderRadius: theme.borderRadius.sm,
-    backgroundColor: theme.colors.burgundy + '10',
+    backgroundColor: theme.colors.primary + '15',
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: theme.colors.burgundy + '20',
+    borderWidth: 1.5,
+    borderColor: theme.colors.primary + '30',
+    ...theme.shadows.sm,
   },
   labelActive: {
     fontSize: theme.fontSize.xs,
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.burgundy,
+    fontWeight: theme.fontWeight.black,
+    color: theme.colors.primary,
     marginTop: 2,
   },
 
-  // Inactive Tab - Gray
+  // === INACTIVE TAB - GRAY ===
   inactiveTab: {
     alignItems: "center",
     justifyContent: "center",

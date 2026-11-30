@@ -52,7 +52,7 @@ export default function LoginScreen() {
   return (
     <View style={authStyles.container}>
       <LinearGradient
-        colors={["#FFF8F9", "#FFFEF5"]}
+        colors={theme.gradients.softBg}
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
         style={authStyles.gradientBackground}

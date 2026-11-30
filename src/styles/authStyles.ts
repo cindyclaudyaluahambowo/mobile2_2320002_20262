@@ -3,11 +3,16 @@ import theme from "@/src/constants/theme";
 
 const { width, height } = Dimensions.get("window");
 
+/**
+ * PINK PREMIUM AUTH STYLES
+ * Modern, Elegant, Clean Design with Soft Pink Gradients
+ */
+
 export const authStyles = StyleSheet.create({
-  // Container & Background
+  // === CONTAINER & BACKGROUND ===
   container: {
     flex: 1,
-    backgroundColor: "#FFF8F9",
+    backgroundColor: theme.colors.background,
   },
   gradientBackground: {
     flex: 1,
@@ -17,201 +22,207 @@ export const authStyles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     justifyContent: "center",
-    paddingHorizontal: 24,
-    paddingVertical: 48,
+    paddingHorizontal: theme.spacing.lg,
+    paddingVertical: theme.spacing.xxl * 2,
   },
 
-  // Header Section - Minimalist
+  // === DECORATIVE ELEMENTS ===
+  decorativeBlob1: {
+    position: "absolute",
+    width: 320,
+    height: 320,
+    borderRadius: 160,
+    backgroundColor: theme.colors.softPink + '20',
+    top: -120,
+    right: -100,
+    opacity: 0.5,
+  },
+  decorativeBlob2: {
+    position: "absolute",
+    width: 240,
+    height: 240,
+    borderRadius: 120,
+    backgroundColor: theme.colors.blushPink + '15',
+    bottom: -80,
+    left: -70,
+    opacity: 0.4,
+  },
+
+  // === HEADER SECTION ===
   headerSection: {
-    marginBottom: 48,
+    marginBottom: theme.spacing.xxl * 2,
+    alignItems: "flex-start",
   },
   brandMark: {
-    marginBottom: 24,
+    marginBottom: theme.spacing.lg,
+  },
+  logoContainer: {
+    width: 68,
+    height: 68,
+    borderRadius: theme.borderRadius.base,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: theme.spacing.base,
+    ...theme.shadows.pink,
+  },
+  logoText: {
+    fontSize: 28,
+    fontWeight: theme.fontWeight.black,
+    color: theme.colors.textOnPink,
   },
   brandDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+    width: 14,
+    height: 14,
+    borderRadius: 7,
     backgroundColor: theme.colors.primary,
-    marginBottom: 16,
+    marginBottom: theme.spacing.base,
+    ...theme.shadows.sm,
   },
   headerTitle: {
-    fontSize: 42,
-    fontWeight: "900",
-    color: "#1A1A1A",
-    marginBottom: 8,
+    fontSize: theme.fontSize.massive,
+    fontWeight: theme.fontWeight.black,
+    color: theme.colors.textPrimary,
+    marginBottom: theme.spacing.sm,
     letterSpacing: -1,
-    lineHeight: 48,
+    lineHeight: 42,
   },
   headerSubtitle: {
-    fontSize: 16,
-    color: "#6B6B6B",
-    fontWeight: "500",
+    fontSize: theme.fontSize.md,
+    color: theme.colors.textSecondary,
+    fontWeight: theme.fontWeight.medium,
     lineHeight: 24,
   },
 
-  // Form Container - Clean
+  // === FORM CONTAINER ===
   formContainer: {
-    marginBottom: 32,
+    marginBottom: theme.spacing.xl,
   },
 
-  // Form Group
+  // === FORM GROUP ===
   formGroup: {
-    marginBottom: 20,
+    marginBottom: theme.spacing.lg,
   },
   formLabel: {
-    fontSize: 13,
-    fontWeight: "700",
-    color: "#2D2D2D",
-    marginBottom: 10,
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.bold,
+    color: theme.colors.textPrimary,
+    marginBottom: theme.spacing.sm,
     letterSpacing: 0.3,
     textTransform: "uppercase",
   },
 
-  // Input Container - Modern
+  // === INPUT CONTAINER - Pink Focused State ===
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    paddingHorizontal: 20,
+    backgroundColor: theme.colors.cardBg,
+    borderRadius: theme.borderRadius.base,
+    paddingHorizontal: theme.spacing.base,
     height: 60,
     borderWidth: 2,
-    borderColor: "rgba(0, 0, 0, 0.06)",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.03,
-    shadowRadius: 8,
-    elevation: 1,
+    borderColor: theme.colors.border,
+    ...theme.shadows.sm,
   },
   inputContainerFocused: {
     borderColor: theme.colors.primary,
     borderWidth: 2,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 3,
+    backgroundColor: theme.colors.cardBg,
+    ...theme.shadows.pink,
   },
   textInput: {
     flex: 1,
-    fontSize: 16,
-    color: "#1A1A1A",
-    fontWeight: "600",
+    fontSize: theme.fontSize.base,
+    color: theme.colors.textPrimary,
+    fontWeight: theme.fontWeight.semibold,
   },
   eyeToggle: {
-    padding: 8,
-    marginLeft: 8,
+    padding: theme.spacing.sm,
+    marginLeft: theme.spacing.sm,
   },
 
-  // Button Primary
+  // === PRIMARY BUTTON - Pink Gradient ===
   buttonPrimary: {
-    backgroundColor: theme.colors.primary,
-    borderRadius: 16,
+    borderRadius: theme.borderRadius.base,
     height: 60,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 8,
-    shadowColor: theme.colors.primary,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.3,
-    shadowRadius: 16,
-    elevation: 8,
+    marginTop: theme.spacing.sm,
+    backgroundColor: theme.colors.primary,
+    ...theme.shadows.pinkStrong,
   },
   buttonPrimaryPressed: {
-    backgroundColor: theme.colors.primaryDark,
     transform: [{ scale: 0.98 }],
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
+    opacity: 0.9,
   },
   buttonPrimaryDisabled: {
-    opacity: 0.5,
+    opacity: 0.6,
   },
   buttonPrimaryText: {
-    fontSize: 17,
-    fontWeight: "800",
-    color: "#FFFFFF",
+    fontSize: theme.fontSize.md,
+    fontWeight: theme.fontWeight.black,
+    color: theme.colors.textOnPink,
     letterSpacing: 0.5,
+    textTransform: "uppercase",
   },
 
-  // Loading
+  // === LOADING STATE ===
   loadingContainer: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: theme.spacing.md,
   },
 
-  // Footer Link
+  // === FOOTER LINKS ===
   footerContainer: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 32,
-    gap: 6,
+    marginTop: theme.spacing.xl,
+    gap: theme.spacing.xs,
   },
   footerText: {
-    fontSize: 15,
-    color: "#6B6B6B",
-    fontWeight: "500",
+    fontSize: theme.fontSize.base,
+    color: theme.colors.textSecondary,
+    fontWeight: theme.fontWeight.medium,
   },
   footerLink: {
-    fontSize: 15,
-    fontWeight: "800",
+    fontSize: theme.fontSize.base,
+    fontWeight: theme.fontWeight.black,
     color: theme.colors.primary,
   },
 
-  // Error Message - Clean
+  // === ERROR MESSAGE ===
   errorContainer: {
-    backgroundColor: "#FFF1F0",
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 20,
+    backgroundColor: theme.colors.errorBg,
+    borderRadius: theme.borderRadius.sm,
+    padding: theme.spacing.base,
+    marginBottom: theme.spacing.base,
     borderLeftWidth: 4,
-    borderLeftColor: "#FF4D4F",
+    borderLeftColor: theme.colors.error,
   },
   errorText: {
-    fontSize: 14,
-    color: "#CF1322",
-    fontWeight: "600",
+    fontSize: theme.fontSize.sm,
+    color: theme.colors.error,
+    fontWeight: theme.fontWeight.semibold,
     lineHeight: 20,
   },
 
-  // Success Badge (for Register)
+  // === SUCCESS BADGE ===
   successBadge: {
-    backgroundColor: theme.colors.accent,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
+    backgroundColor: theme.colors.successBg,
+    paddingHorizontal: theme.spacing.md,
+    paddingVertical: theme.spacing.xs,
+    borderRadius: theme.borderRadius.xs,
     alignSelf: "flex-start",
-    marginBottom: 16,
+    marginBottom: theme.spacing.base,
+    borderWidth: 1,
+    borderColor: theme.colors.success,
   },
   successBadgeText: {
-    fontSize: 11,
-    fontWeight: "900",
-    color: "#2D2D2D",
+    fontSize: theme.fontSize.xs,
+    fontWeight: theme.fontWeight.black,
+    color: theme.colors.success,
     letterSpacing: 1,
     textTransform: "uppercase",
-  },
-
-  // Decorative Blobs - Subtle
-  decorativeBlob1: {
-    position: "absolute",
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    backgroundColor: "rgba(213, 105, 137, 0.08)",
-    top: -100,
-    right: -80,
-    opacity: 0.6,
-  },
-  decorativeBlob2: {
-    position: "absolute",
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: "rgba(194, 220, 128, 0.08)",
-    bottom: -60,
-    left: -50,
-    opacity: 0.6,
   },
 });

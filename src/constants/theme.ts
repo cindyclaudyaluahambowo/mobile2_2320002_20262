@@ -1,95 +1,113 @@
 /**
- * Premium Colorful Theme
- * Burgundy + Dusty Pink + Pastel Accents
- * Soft UI with Visual Depth
+ * PINK PREMIUM DESIGN SYSTEM
+ * Soft Pink to Deep Pink Spectrum
+ * Modern, Elegant, Colorful UI with Visual Depth
  */
 
 export const colors = {
-  // Primary Burgundy Spectrum
-  burgundy: '#4B0F1E',
-  darkWine: '#6D1D32',
-  deepRose: '#8E2B44',
-  rose: '#B23C59',
-  dustyPink: '#CC5671',
-  softPink: '#E07A94',
-  lightPink: '#F7D6DC',
-  palePink: '#FFF1F3',
+  // === PINK SPECTRUM (Primary Colors) ===
+  // Baby Pink - Lightest shade for subtle backgrounds
+  babyPink: '#FFF0F3',
   
-  // Aliases for compatibility
-  primary: '#4B0F1E',
-  accent: '#A5C9A1',
-  neutral: '#FFF9F8',
+  // Soft Pink - Light shade for cards and sections
+  softPink: '#F7D6DC',
   
-  // Pastel Accent Colors - for colorful cards
-  lavender: '#E6D5F0',
-  lavenderDark: '#D4B8E8',
-  peach: '#FFE4D6',
-  peachDark: '#FFD4BA',
-  mint: '#D4F0E0',
-  mintDark: '#B8E6CC',
-  cream: '#FFF8E8',
-  creamDark: '#FFEFD0',
-  sky: '#E0F2FE',
-  skyDark: '#BAE6FD',
+  // Blush Pink - Medium light for highlights
+  blushPink: '#EBA7B7',
   
-  // Backgrounds
-  background: '#FFF9F8',
-  cardBg: '#FFFFFF',
-  cardAlt: '#FFF1F3',
-  surface: '#FEFEFE',
+  // Dusty Pink - Medium shade for accents
+  dustyPink: '#E07A94',
   
-  // Borders
-  border: '#F0E2E5',
-  borderLight: '#F8F0F2',
-  divider: '#F5EBED',
+  // Rose Pink - Medium dark for primary actions
+  rosePink: '#CC5671',
   
-  // Text
-  textPrimary: '#292529',
-  textSecondary: '#89858A',
-  textTertiary: '#B8B5B9',
-  textOnDark: '#FFFFFF',
-  textOnBurgundy: '#FFFFFF',
+  // Deep Pink - Darkest shade for emphasis
+  deepPink: '#B23C59',
   
-  // Semantic
-  success: '#7FB685',
-  successBg: '#E8F5E9',
-  warning: '#F4B860',
-  warningBg: '#FFF8E1',
-  error: '#E57373',
-  errorBg: '#FFEBEE',
-  info: '#64B5F6',
-  infoBg: '#E3F2FD',
+  // === ALIASES FOR EASY USE ===
+  primary: '#CC5671',        // Rose Pink - Main brand color
+  primaryDark: '#B23C59',    // Deep Pink - Darker variant
+  primaryLight: '#E07A94',   // Dusty Pink - Lighter variant
+  accent: '#EBA7B7',         // Blush Pink - Accent color
   
-  // Shadows - Soft & Layered
-  shadow: 'rgba(75, 15, 30, 0.08)',
-  shadowMedium: 'rgba(75, 15, 30, 0.12)',
-  shadowDark: 'rgba(75, 15, 30, 0.16)',
-  shadowSoft: 'rgba(0, 0, 0, 0.06)',
+  // === BACKGROUNDS ===
+  background: '#FFF9F8',     // Warm white background
+  cardBg: '#FFFFFF',         // Pure white for cards
+  cardAlt: '#FFF0F3',        // Baby pink for alternate cards
+  surface: '#FEFEFE',        // Slight off-white
+  
+  // === BORDERS & DIVIDERS ===
+  border: '#F7D6DC',         // Soft pink borders
+  borderLight: '#FFF0F3',    // Very light borders
+  divider: '#F7D6DC',        // Divider lines
+  
+  // === TEXT COLORS ===
+  textPrimary: '#30252A',    // Main text (dark charcoal)
+  textSecondary: '#898187',  // Secondary text (gray)
+  textTertiary: '#B8B5B9',   // Tertiary text (light gray)
+  textOnPink: '#FFFFFF',     // White text on pink backgrounds
+  textOnDark: '#FFFFFF',     // White text on dark
+  
+  // === SEMANTIC COLORS (Pink-tinted) ===
+  success: '#8FA98F',        // Muted green success
+  successBg: '#F0F5F0',      // Light success bg
+  warning: '#F4B860',        // Warm warning
+  warningBg: '#FFF8E1',      // Light warning bg
+  error: '#E57373',          // Soft error red
+  errorBg: '#FFEBEE',        // Light error bg
+  info: '#B8A7D6',           // Purple-pink info
+  infoBg: '#F5F0FF',         // Light info bg
+  
+  // === SHADOW COLORS ===
+  shadow: 'rgba(204, 86, 113, 0.08)',       // Rose pink shadow
+  shadowMedium: 'rgba(204, 86, 113, 0.12)', // Medium shadow
+  shadowDark: 'rgba(204, 86, 113, 0.16)',   // Dark shadow
+  shadowSoft: 'rgba(0, 0, 0, 0.04)',        // Very soft shadow
+  
+  // === STATUS COLORS (Pink spectrum) ===
+  statusLow: '#FFF0F3',      // Baby pink - Low priority
+  statusMedium: '#F7D6DC',   // Soft pink - Medium priority
+  statusHigh: '#EBA7B7',     // Blush pink - High priority
+  statusCritical: '#CC5671', // Rose pink - Critical
 };
 
 export const gradients = {
-  // Burgundy gradients
-  burgundyWine: ['#4B0F1E', '#6D1D32'],
-  wineRose: ['#6D1D32', '#8E2B44'],
-  burgundyDusty: ['#4B0F1E', '#CC5671'],
+  // === PINK GRADIENTS ===
+  // Light to Medium
+  babyToSoft: ['#FFF0F3', '#F7D6DC'],
+  softToBlush: ['#F7D6DC', '#EBA7B7'],
+  blushToDusty: ['#EBA7B7', '#E07A94'],
   
-  // Pink gradients
-  roseDusty: ['#B23C59', '#CC5671'],
-  dustySoft: ['#CC5671', '#E07A94'],
-  pinkLight: ['#E07A94', '#F7D6DC'],
-  palePink: ['#F7D6DC', '#FFF1F3'],
+  // Medium to Dark
+  dustyToRose: ['#E07A94', '#CC5671'],
+  roseToDeep: ['#CC5671', '#B23C59'],
   
-  // Pastel gradients for colorful cards
-  lavenderSoft: ['#E6D5F0', '#F5EBFF'],
-  peachSoft: ['#FFE4D6', '#FFF0E6'],
-  mintSoft: ['#D4F0E0', '#E8F7F0'],
-  creamSoft: ['#FFF8E8', '#FFFDF5'],
-  skySoft: ['#E0F2FE', '#F0F9FF'],
+  // Wide spectrum
+  lightPink: ['#FFF0F3', '#EBA7B7'],
+  mediumPink: ['#EBA7B7', '#CC5671'],
+  darkPink: ['#CC5671', '#B23C59'],
   
-  // Combined gradients
-  sunset: ['#E07A94', '#FFE4D6'],
-  ocean: ['#D4F0E0', '#E0F2FE'],
-  warm: ['#FFF8E8', '#FFF1F3'],
+  // Full spectrum (light to dark)
+  pinkSpectrum: ['#FFF0F3', '#F7D6DC', '#EBA7B7', '#E07A94', '#CC5671'],
+  
+  // Soft gradient for backgrounds
+  softBg: ['#FFF9F8', '#FFF0F3'],
+  warmBg: ['#FFF9F8', '#FFFEF5'],
+  
+  // Primary gradients for buttons and headers
+  primary: ['#CC5671', '#B23C59'],
+  primaryReverse: ['#B23C59', '#CC5671'],
+  primaryLight: ['#E07A94', '#CC5671'],
+  
+  // Card gradients
+  card1: ['#FFF0F3', '#F7D6DC'],
+  card2: ['#F7D6DC', '#EBA7B7'],
+  card3: ['#EBA7B7', '#E07A94'],
+  card4: ['#E07A94', '#CC5671'],
+  
+  // Overlay gradients
+  overlay: ['rgba(255, 240, 243, 0.95)', 'rgba(247, 214, 220, 0.95)'],
+  overlayDark: ['rgba(204, 86, 113, 0.9)', 'rgba(178, 60, 89, 0.9)'],
 };
 
 export const spacing = {
@@ -135,7 +153,7 @@ export const fontWeight = {
   black: '900' as const,
 };
 
-// Enhanced shadows for depth
+// Enhanced shadows for depth (pink-tinted)
 export const shadows = {
   xs: {
     shadowColor: colors.shadowSoft,
@@ -171,6 +189,22 @@ export const shadows = {
     shadowOpacity: 1,
     shadowRadius: 20,
     elevation: 7,
+  },
+  
+  // Colored shadows for special elements
+  pink: {
+    shadowColor: '#CC5671',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 12,
+    elevation: 4,
+  },
+  pinkStrong: {
+    shadowColor: '#CC5671',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowRadius: 16,
+    elevation: 6,
   },
 };
 
